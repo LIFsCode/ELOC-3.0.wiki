@@ -13,7 +13,7 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 
 | Command | Parameters | Description | Response |
 | ------------- | ------------- | ------------- | ------------- |
-| _setClk_  | _\<T\>__\<SYNC\>____\<TIMESTAMP\>  | sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp |
+| \_setClk\_  | _\<T\>__\<SYNC\>____\<TIMESTAMP\>  | sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp |
 | setGPS  | TBD | TBD | TBD |
-| _record_ | NONE | Starts recording with the current settings |
-| #settings | ?? | Unknonw, TBD | TBD |
+| \_record\_ | NONE | Starts recording with the current settings |
+| \#settings | ?? | Unknonw, TBD | TBD |
