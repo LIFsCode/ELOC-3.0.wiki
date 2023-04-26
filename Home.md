@@ -1,7 +1,9 @@
 # ELOC 3.0 Low power wildlife audio recorder
-Welcome to the ELOC-3.0 wiki!
+Welcome to the ELOC-3.0 Firmware wiki!
 
 ## About
+https://wildlifebug.com/
+
 
 ## Hardware Description
 
