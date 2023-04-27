@@ -6,6 +6,7 @@ https://wildlifebug.com/
 
 
 ## Hardware Description
+A still unfinished documentation can be found [here](https://docs.google.com/document/d/1mOAnZIaeHaykN-4KjotSNLCEofvVJ_0nnXB2vbMB-fk/edit?usp=sharing)
 
 ## Bluetooth App Interface
 
