@@ -27,3 +27,4 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 |  #settings#14setgain |   |Sets gain to 14 (LOW); 11 = HIGH||
 |  #settings#16000#60#river |   |Sets Sample rate to 16000, rec time per file to 60 sec and file header to "river"||
 |  #settings#update |   |Looks for an update.bin file in the \update folder of SD card||
+|  #settings#vcal |   |Calculates the Voltage offset based on 3,18V input||
