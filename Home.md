@@ -47,7 +47,7 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 | 10 | Seconds per file | 60| |
 | 11 | free space (GB) |119.04 | |
 | 12 | Microphone Model  |ICS-43434 | |
-| 13 | Mic bit shift||? (this seems to be some kind of gain... why not use gain?)  |
+| 13 | Mic bit shift|11|? (this seems to be some kind of gain... why not use gain?)  |
 | 14 | GPS location in Plus Codes | 6PQVGWJJ| |
 | 15 | Location Accuracy in m |2.0 m | |
 | 16 | Session Identifier for each recording |ELOC25_1669817909814 | |
