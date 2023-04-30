@@ -43,7 +43,7 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 |  6 | Session Recording time | 0.04 h| |
 |  7 | Recording state (0/1) |1 | |
 |  8 | BT during Recording ("on"/"off") |on | |
-|  9 | Sample Rate |10000 | |
+|  9 | Sample Rate |16000 | |
 | 10 | Seconds per file | 60| |
 | 11 | free space (GB) |119.04 | |
 | 12 | Microphone Model  |ICS-43434 | |
