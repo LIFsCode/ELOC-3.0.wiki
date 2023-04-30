@@ -10,6 +10,7 @@ A still unfinished documentation can be found [here](https://docs.google.com/doc
 
 ## Bluetooth App Interface
 
+
 The ELOC is capable of connecting to a Bluetooth device using a serial compatible classic bluetooth interaface (SPP).
 
 ### Command list
@@ -28,3 +29,25 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 |  #settings#16000#60#river |   |Sets Sample rate to 16000, rec time per file to 60 sec and file header to "river"||
 |  #settings#update |   |Looks for an update.bin file in the \update folder of SD card||
 |  #settings#vcal |   |Calculates the Voltage offset based on 3,18V input||
+
+### Metadata
+
+| Field | Description | Questions |
+| ------------- | ------------- | ------------- |
+|  0 | Device Name (BT Name) | |
+|  1 | Firmware Version | |
+|  2 | Voltage + Battery Level | |
+|  3 | File Header | |
+|  4 | Timestamp | |
+|  5 | Total Recording time | |
+|  6 | Session Recording time | |
+|  7 | Recording state (0/1) | |
+|  8 | BT during Recording ("on"/"off") | |
+|  9 | Sample Rate | |
+| 10 | Seconds per file | |
+| 11 | free space (GB) | |
+| 12 | Microphone Model  | |
+| 13 | Mic bit shift|? (this seems to be some kind of gain... why not use gain?)  |
+| 14 | GPS location in Plus Codes | |
+| 15 | Location Accuracy in m | |
+| 16 | Session Identifier for each recording | |
