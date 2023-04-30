@@ -32,22 +32,22 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 
 ### Metadata
 
-| Field | Description | Questions |
-| ------------- | ------------- | ------------- |
-|  0 | Device Name (BT Name) | |
-|  1 | Firmware Version | |
-|  2 | Voltage + Battery Level | |
-|  3 | File Header | |
-|  4 | Timestamp | |
-|  5 | Total Recording time | |
-|  6 | Session Recording time | |
-|  7 | Recording state (0/1) | |
-|  8 | BT during Recording ("on"/"off") | |
-|  9 | Sample Rate | |
-| 10 | Seconds per file | |
-| 11 | free space (GB) | |
-| 12 | Microphone Model  | |
-| 13 | Mic bit shift|? (this seems to be some kind of gain... why not use gain?)  |
-| 14 | GPS location in Plus Codes | |
-| 15 | Location Accuracy in m | |
-| 16 | Session Identifier for each recording | |
+| Field | Description | Format |Questions |
+| ------------- | -------------| -------------| ------------- |
+|  0 | Device Name (BT Name) |Eloc25 | |
+|  1 | Firmware Version | RC_23_May_22| |
+|  2 | Voltage + Battery Level |3.35 v # FULL | |
+|  3 | File Header |River | |
+|  4 | Timestamp | |Not sure if epoch or readable format |
+|  5 | Total Recording time |0.34 h | |
+|  6 | Session Recording time | 0.04 h| |
+|  7 | Recording state (0/1) |1 | |
+|  8 | BT during Recording ("on"/"off") |on | |
+|  9 | Sample Rate |10000 | |
+| 10 | Seconds per file | 60| |
+| 11 | free space (GB) |119.04 | |
+| 12 | Microphone Model  |ICS-43434 | |
+| 13 | Mic bit shift||? (this seems to be some kind of gain... why not use gain?)  |
+| 14 | GPS location in Plus Codes | 6PQVGWJJ| |
+| 15 | Location Accuracy in m |2.0 m | |
+| 16 | Session Identifier for each recording |ELOC25_1669817909814 | |
