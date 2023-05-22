@@ -1,19 +1,26 @@
 # ELOC 3.0 command API
 
+**PRELIMINARY: Subject to change!**
+
+
 ## Command structure
 Every command has to follow this scheme:
 
-`<command> <parameter> <parameter> <parameter>\n`
+`<command>#<parameter>#<parameter>[#<parameter>...]\n`
 
-All commmands are terminated with '\n'
+All commmands are terminated with '\n'. No '\n' is allowed within the command or any parameters.
+The command is separated from the parameters by an '#'. No '#' is allowed within the command or any parameters.
+Multiple parameters are separated by an '#'. No '#' is allowed within the command or any parameters.
+
+All commands are answered by the device (see below). The next command must not be issued before the response to the prvious command is received.
 
 ## Device response
 All commands have a response in the following format:
 
-`<ECODE>:<CMD>:<RESPONSE>\r\n`
+`<ECODE>:<CMD>:<RESPONSE>\r\n<EOT>`
 
 with:
-* `<ECODE>`: Error code in format "E0000" ('E', 4 digigts code):  E0000: No error, any non 0000 code will indicate an error
+* `<ECODE>`: Error code in format "E0000" ('E', 4 digigts hex code):  E0000: No error, any non 00000 code will indicate an error
 * `<CMD>`: the command which triggered this response
 * `<RESPONSE>`:
   * if `<ECODE>` != E0000: error message as string
@@ -21,3 +28,19 @@ with:
     * empty for command only command
     * a single value
     * JSON format (e.g. config, status, etc.)
+* `<EOT>`: 0x04: End of transmission code
+
+The device will respond to every command with the above format, even if no response is required.
+
+**TODO**: define a timeout for a response
+
+## List of available commands and responses
+
+| Command | Parameters | Description | Response |
+| ------------- | ------------- | ------------- | ------------- |
+| \_setClk\_  | _\<T\>__\<SYNC\>____\<TIMESTAMP\>  | sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp |
+| setGPS  | TBD | TBD | TBD |
+| \_record\_ | NONE | Starts recording with the current settings |
+| getConfig | NONE | read the current device configuration | JSON |
+| setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one | NONE |
+| getStatus | NONE | read the current device status | JSON |
