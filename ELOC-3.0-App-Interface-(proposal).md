@@ -2,6 +2,17 @@
 
 **PRELIMINARY: Subject to change!**
 
+## Connection & initial Identification
+
+Upon connect the ELOC device sends a single identification message: 
+
+* `"{"device": <device identifier>,  "cmdVersion" : <cmdVersion>}\r\n"`<br>
+* e.g. `{"device": "ELOC 3.0",  "cmdVersion" : 1}\r\n`<br>
+Where the parameters have this meaning:
+* "device": HW version and type of the device
+* "cmdVersion": version of the interface API, will be incremented every time a new command is added or existing commands get modified
+
+**Besides the initial identification message, the ELOC device never sends any data except as a response for a command.**
 
 ## Command structure
 Every command has to follow this scheme:
