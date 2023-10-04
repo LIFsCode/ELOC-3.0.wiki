@@ -48,11 +48,16 @@ The device will respond to every command with the above format, even if no respo
 
 ## List of available commands and responses
 
+~~ Strikethrough ~~ commands are deprecated. Redifinition open to be defined
+
 | Command | Parameters | Description | Response |
 | ------------- | ------------- | ------------- | ------------- |
-| \_setClk\_  | _\<T\>__\<SYNC\>____\<TIMESTAMP\>  | sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp |
+| ~~\_setClk\_~~  | ~~_\<T\>__\<SYNC\>____\<TIMESTAMP\>~~  | ~~sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp~~ |
+| setClk | TBD | sets the time to the given timestamp.| TBD |
 | setGPS  | TBD | TBD | TBD |
-| \_record\_ | NONE | Starts recording with the current settings |
+| ~~\_record\_~~ | NONE | ~~Starts recording with the current settings~~ |
+| recordStart | NONE | Starts recording with the current settings |
+| recordStop | NONE | Stops current recording |
 | getConfig | NONE | read the current device configuration | JSON |
 | setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one | NONE |
 | getStatus | NONE | read the current device status | JSON |
