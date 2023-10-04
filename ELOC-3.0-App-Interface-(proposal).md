@@ -26,6 +26,8 @@ Multiple parameters are separated by an '#'. <br>
 
 All commands are answered by the device (see below). The next command must not be issued before the response to the prvious command is received.
 
+**TODO**: Define a max. command length to be able to limit the internal buffers
+
 ## Device response
 All commands have a response in the following format:
 
@@ -48,7 +50,7 @@ The device will respond to every command with the above format, even if no respo
 
 ## List of available commands and responses
 
-~~ Strikethrough ~~ commands are deprecated. Redifinition open to be defined
+~~Strikethrough~~ commands are deprecated. Redifinition open to be defined
 
 | Command | Parameters | Description | Response |
 | ------------- | ------------- | ------------- | ------------- |
