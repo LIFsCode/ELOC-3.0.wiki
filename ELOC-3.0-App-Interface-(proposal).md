@@ -21,7 +21,8 @@ Every command has to follow this scheme:
 
 All commmands are terminated with '\n'. No '\n' is allowed within the command or any parameters.
 The command is separated from the parameters by an '#'. No '#' is allowed within the command or any parameters.
-Multiple parameters are separated by an '#'. No '#' is allowed within the command or any parameters.
+Multiple parameters are separated by an '#'. <br>
+**Important**: No '#' is allowed within the command or any parameters.
 
 All commands are answered by the device (see below). The next command must not be issued before the response to the prvious command is received.
 
