@@ -29,24 +29,53 @@ All commands are answered by the device (see below). The next command must not b
 **TODO**: Define a max. command length to be able to limit the internal buffers
 
 ## Device response
-All commands have a response in the following format:
+All commands have a response in the following format in json syntax:
 
-`<ECODE>:<CMD>:<RESPONSE>\r\n<EOT>`
+`{"ecode" : <ECODE>, "cmd" : <CMD>, "payload" :<RESPONSE>}\r\n<EOT>`
 
 with:
-* `<ECODE>`: Error code in format "E0000" ('E', 4 digigts hex code):  E0000: No error, any non 00000 code will indicate an error
+* `<ECODE>`: Error code in decimal format:  0: No error, any non 0 code will indicate an error
 * `<CMD>`: the command which triggered this response
 * `<RESPONSE>`:
-  * if `<ECODE>` != E0000: error message as string
-  * if `<ECODE>` == E0000: response to command, could be:
-    * empty for command only command
-    * a single value
-    * JSON format (e.g. config, status, etc.)
+  * if `<ECODE>` != 0: error message as string
+  * if `<ECODE>` == 0: response to command as json object or empty
 * `<EOT>`: 0x04: End of transmission code
 
 The device will respond to every command with the above format, even if no response is required.
 
 **TODO**: define a timeout for a response
+
+### examplefor responses
+
+**Valid command**:<br>
+e.g. `getStatus`<br>
+Reponse
+```
+{"ecode" : 0, "cmd" : "getStatus", "payload" : {
+  "battery": {
+    "type": "no Battery",
+    "state": "Full",
+    "SoC[%]": 0,
+    "voltage[V]": 0.186493337
+  },
+  "session": {
+    "identifier": "",
+    "recordingState": "0",
+    "recordingTime[h]": "0.00"
+  },
+  "device": {
+    "firmware": "ELOC_V0.1",
+    "timeStamp": "0.01",
+    "totalRecordingTime[h]": "0.00",
+    "SdCardFreeSpace[GB]": "704.55"
+  }
+}}<EOT>
+```
+
+**invalid command**<br>
+e.g. `getMeMoney`<br>
+Response<br>
+`{"ecode" : 261, "cmd" : "getMeMoney", "payload" : "ESP_ERR_NOT_FOUND"}<EOT>`
 
 ## List of available commands and responses
 
