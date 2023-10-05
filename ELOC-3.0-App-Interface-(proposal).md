@@ -17,12 +17,13 @@ Where the parameters have this meaning:
 ## Command structure
 Every command has to follow this scheme:
 
-`<command>#<parameter>#<parameter>[#<parameter>...]\n`
+`<command>#<key1>=<parameter1>#<key2>=<parameter2>[#<keyN>=<parameterN>...]\n`
 
 All commmands are terminated with '\n'. No '\n' is allowed within the command or any parameters.
-The command is separated from the parameters by an '#'. No '#' is allowed within the command or any parameters.
+The command is separated from the parameters by an '#'. No '#' is allowed within the command or any parameters.<br>
+Every parameter is formed as a key/value pair. The order of parameters does not matter. Every parameter is identified by its unique key. 
 Multiple parameters are separated by an '#'. <br>
-**Important**: No '#' is allowed within the command or any parameters.
+**Important**: No '#' is allowed within the command or any parameters. No '=' is allowed within the command or any parameters.
 
 All commands are answered by the device (see below). The next command must not be issued before the response to the prvious command is received.
 
