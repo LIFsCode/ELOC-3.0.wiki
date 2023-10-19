@@ -90,6 +90,8 @@ Response<br>
 | ~~\_record\_~~ | NONE | ~~Starts recording with the current settings~~ |
 | recordStart | NONE | Starts recording with the current settings |
 | recordStop | NONE | Stops current recording |
+| detectStart | NONE | Starts detecting with the current settings |
+| detectStop | NONE | Stops current detection|
 | getConfig | NONE | read the current device configuration | JSON |
 | setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one | NONE |
 | getStatus | NONE | read the current device status | JSON |
