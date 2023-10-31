@@ -26,20 +26,23 @@ Multiple parameters are separated by an '#'. <br>
 **Important**: No '#' is allowed within the command or any parameters. No '=' is allowed within the command or any parameters.
 
 All commands are answered by the device (see below). The next command must not be issued before the response to the prvious command is received.
+ 
+### Limitations
+Max. Bluetooth packet size: Not more than **512 Byte** must be sent momentarily. Commands may be split across multiple 512 byte packages. Due to limitations in the BluetoothSerial library after every 512 Bytes a 1 second delay is necessary
 
-**TODO**: Define a max. command length to be able to limit the internal buffers
+max. Command length (incl. arguments): **2048 Byte**
+
 
 ## Device response
 All commands have a response in the following format in json syntax:
 
-`{"ecode" : <ECODE>, "cmd" : <CMD>, "payload" :<RESPONSE>}\r\n<EOT>`
+`{"ecode" : <ECODE>, "error" : <ERROR_MSG>, "cmd" : <CMD>, "payload" :<RESPONSE>}\r\n<EOT>`
 
 with:
 * `<ECODE>`: Error code in decimal format:  0: No error, any non 0 code will indicate an error
+* `<ERROR_MSG>`: error message as string (can be ignored if `<ECODE>` == 0
 * `<CMD>`: the command which triggered this response
-* `<RESPONSE>`:
-  * if `<ECODE>` != 0: error message as string
-  * if `<ECODE>` == 0: response to command as json object or empty
+* `<RESPONSE>`: response to command as json object or empty
 * `<EOT>`: 0x04: End of transmission code
 
 The device will respond to every command with the above format, even if no response is required.
