@@ -88,12 +88,12 @@ Response<br>
 | Command | Parameters | Description | Response |
 | ------------- | ------------- | ------------- | ------------- |
 | ~~\_setClk\_~~  | ~~_\<T\>__\<SYNC\>____\<TIMESTAMP\>~~  | ~~sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp~~ |
-| setClk | TBD | sets the time to the given timestamp.| TBD |
-| setGPS  | TBD | TBD | TBD |
+| ~~setClk~~ | TBD | sets the time to the given timestamp.| TBD |
+| ~~setGPS~~  | TBD | TBD | TBD |
 | ~~\_record\_~~ | NONE | ~~Starts recording with the current settings~~ |
 | setRecordMode| \<mode\>| Enable/disable recording. If used without arguments, current mode is toggled(on/off). Otherwise set recording to specified mode, e.g. setRecordMode#mode=on | JSON |
 | setDetectMode| \<mode\>| Enable/disable AI detection. If used without arguments, current mode is toggled(on/off). Otherwise set detection to specified mode, e.g. setDetectMode#mode=on | JSON |
 | getConfig | NONE | read the current device configuration | JSON |
-| setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one | NONE |
+| setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one.<br> ${\color{red}Config \space changes \space \space are \space only \space allowed \space when \space the \space ELOC \space is \space idle.}$<br> ${\color{red}No \space config \space changes \space are \space allowed \space during \space recording \space or \space detection}$ | NONE |
 | getStatus | NONE | read the current device status | JSON |
 | getHelp| NONE | Print all available command and their help as JSON | JSON |
