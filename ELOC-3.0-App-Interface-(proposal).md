@@ -91,7 +91,7 @@ Response<br>
 | ~~setClk~~ | TBD | sets the time to the given timestamp.| TBD |
 | ~~setGPS~~  | TBD | TBD | TBD |
 | ~~\_record\_~~ | NONE | ~~Starts recording with the current settings~~ |
-| setTime | time | {"seconds":1351824120, "ms" : 42, "timezone" : 6} | JSON |
+| setTime | \<time\> | {"seconds":1351824120, "ms" : 42, "timezone" : 6} | JSON |
 | setRecordMode| \<mode\>| Enable/disable recording. If used without arguments, current mode is toggled(on/off). Otherwise set recording to specified mode, e.g. setRecordMode#mode=on | JSON |
 | setDetectMode| \<mode\>| Enable/disable AI detection. If used without arguments, current mode is toggled(on/off). Otherwise set detection to specified mode, e.g. setDetectMode#mode=on | JSON |
 | getConfig | NONE | read the current device configuration | JSON |
