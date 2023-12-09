@@ -49,7 +49,21 @@ The device will respond to every command with the above format, even if no respo
 
 **TODO**: define a timeout for a response
 
-### examplefor responses
+### Special responses
+
+#### Enum
+
+Enums are always provided as tuple in the JSON response:<br>
+`{"enumVariableName" : {`
+  `"val" : 1234,`
+  `"state" : "STATE_NAME"`
+`}}`
+
+* "val": integer representation of the enum state. This uniquely identifies the state. **This must not be changed anless updating the BT interface version.**
+* "state": string representation of the state. For documentation & debugging purposes used only. This may be changed as needed, the BT App should only rely on the integer value.
+
+
+### example for responses
 
 **Valid command**:<br>
 e.g. `getStatus`<br>
@@ -87,12 +101,8 @@ Response<br>
 
 | Command | Parameters | Description | Response |
 | ------------- | ------------- | ------------- | ------------- |
-| ~~\_setClk\_~~  | ~~_\<T\>__\<SYNC\>____\<TIMESTAMP\>~~  | ~~sets the time to the given timestamp. <br> \<T\>: 'G' for Google, etc, <br> \<SYNC\>: Time (m) since last time sync <br>\<TIMESTAMP\>: timestamp~~ |
-| ~~setClk~~ | TBD | sets the time to the given timestamp.| TBD |
-| ~~setGPS~~  | TBD | TBD | TBD |
-| ~~\_record\_~~ | NONE | ~~Starts recording with the current settings~~ |
 | setTime | \<time\> | Sends the current time from phone to ELOC as JSON: setTime#time={"seconds":1351824120, "ms" : 42, "timezone" : 6} | JSON |
-| setRecordMode| \<mode\>| Enable/disable recording. If used without arguments, current mode is toggled(on/off). Otherwise set recording to specified mode, e.g. setRecordMode#mode=on | JSON |
+| setRecordMode| \<mode\>| Enable/disable recording. If used without arguments, current mode is toggled(on/off). Otherwise set recording to specified mode, e.g. setRecordMode#mode=on <br>Available modes:<br>* recordOff<br> * recordOn<br> * ${\color{blue}recordOnEvent}$<br> * ${\color{blue}recordOn_DetectOn}$<br> * ${\color{blue}recordOff_DetectOn}$<br> Modes marked in ${\color{blue}blue}$ are with AI Detection enabled | JSON |
 | setDetectMode| \<mode\>| Enable/disable AI detection. If used without arguments, current mode is toggled(on/off). Otherwise set detection to specified mode, e.g. setDetectMode#mode=on | JSON |
 | getConfig | NONE | read the current device configuration | JSON |
 | setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one.<br> ${\color{red}Config \space changes \space \space are \space only \space allowed \space when \space the \space ELOC \space is \space idle.}$<br> ${\color{red}No \space config \space changes \space are \space allowed \space during \space recording \space or \space detection}$ | NONE |
