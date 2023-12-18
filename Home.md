@@ -4,7 +4,6 @@ Welcome to the ELOC-3.0 Firmware wiki!
 ## About
 https://wildlifebug.com/
 
-
 ## Hardware Description
 A still unfinished documentation can be found [here](https://docs.google.com/document/d/1mOAnZIaeHaykN-4KjotSNLCEofvVJ_0nnXB2vbMB-fk/edit?usp=sharing)
 
@@ -23,4 +22,6 @@ The ELOC is capable of connecting to a Bluetooth device using a serial compatibl
 By default it is configured, to enable BT on startup. It will automatically shut down bluetooth if unconnected for a certain amount of time (default 60s). It can be reenabled (configureable) by knocking on the ELOC.
 
 [[ELOC 3.0 command API|ELOC 3.0 App Interface]]
+
+The ELOC App is available on [Google Playstore](https://play.google.com/store/apps/details?id=de.eloc.eloc_control_panel_2)
 
