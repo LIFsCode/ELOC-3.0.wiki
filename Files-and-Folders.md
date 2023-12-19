@@ -3,6 +3,8 @@
 ## Initial Setup
 - **ELOC Boot-Up**: Upon booting up the ELOC with an SD card inserted, a folder named `eloc` is automatically created in the root of the SD card.
 
+![SD_root](https://github.com/LIFsCode/ELOC-3.0/assets/25384076/1164e3a5-a862-4ce6-9adc-0e75b42b05ec)
+
 
 ## SessionID - Session Folder
 - **Initiation**: Press the *Recording/Detecting* button to start a session. This action:
@@ -17,6 +19,8 @@
       - Can be modified in `Settings -> Advanced Settings -> Change Device Name`.
     - **Timestamp** _(Recording Started)_:
       - In epoch format, indicating the start time of the recording session.
+
+![SD_Sessions](https://github.com/LIFsCode/ELOC-3.0/assets/25384076/7e9936fc-228c-4807-9b1a-ced9a0d92a4e)
 
 ## File Names
 Files from each session are stored in the folder corresponding to the session ID.
@@ -38,7 +42,12 @@ Two files are automatically generated with each SessionID in the same folder. Co
 - **elocStatus**:  [Link to elocStatus example]
 - **elocConfig**: [Link to elocConfig example]
 
+![SD_Files](https://github.com/LIFsCode/ELOC-3.0/assets/25384076/ec72ec2c-49ee-44fb-810e-befa6d8bd90d)
+
+
 ### Log Files
 - **Enable Logs**: In `Settings -> Advanced Settings -> [Option]`.
 - **Storage**: A folder named `log` is created at the root of the SD card.
 - **Structure**: Log files are stored in this folder, split into multiple files.
+
+![Screenshot 2023-12-19 114446](https://github.com/LIFsCode/ELOC-3.0/assets/25384076/bd1f5f20-aafd-4e5e-b319-aa1295e1b2d7)
