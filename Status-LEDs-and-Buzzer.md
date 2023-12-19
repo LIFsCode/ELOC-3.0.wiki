@@ -30,4 +30,4 @@ This is just an idea of how it should work. But things will be changed for sure 
 | Intruder alarm*          | 494 (B4)           | 1760 (A6)           |  |    repeated Sweep 0.5s  for 15 seconds     |
 | Press GPIO0 >5 sec or send "indi" via BT serial         |EFGC DEF GABF AABCDE EFGC DEF GABF AABCDE EFGC DEF GGED GED GED GFEDC | |  |   Play Indiana Jones theme       |
 
-* ONLY DURING RECORD/DETECT: If the accelerometer goes crazy, that means someone is playing with the device . Maybe good idea to scare animals or humans with it.
+*ONLY DURING RECORD/DETECT: If the accelerometer goes crazy, that means someone is playing with the device . Maybe good idea to scare animals or humans with it.
