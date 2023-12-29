@@ -22,7 +22,7 @@ Quick guide on how to update the firmware of ELOC devices without the App. It in
 
 Ensure firmware compatibility with your ELOC device version.
 
-# Automatic Firmware Update from APP
+# Automatic Firmware Update from APP (not implemented yet)
 
 This process is automated in The [ELOC APP](https://play.google.com/store/apps/details?id=de.eloc.eloc_control_panel_2) which routinely searches for new firmware versions. After detecting a newer version, it automatically downloads it to the phone. This ensures that your ELOC device always runs the most up-to-date software.
 
