@@ -102,8 +102,7 @@ Response<br>
 | Command | Parameters | Description | Response |
 | ------------- | ------------- | ------------- | ------------- |
 | setTime | \<time\> | Sends the current time from phone to ELOC as JSON: setTime#time={"seconds":1351824120, "ms" : 42, "timezone" : 6} | JSON |
-| setRecordMode| \<mode\>| Enable/disable recording. If used without arguments, current mode is toggled(on/off). Otherwise set recording to specified mode, e.g. setRecordMode#mode=on <br>Available modes:<br>* recordOff<br> * recordOn<br> * ${\color{blue}recordOnEvent}$<br> * ${\color{blue}recordOn_DetectOn}$<br> * ${\color{blue}recordOff_DetectOn}$<br> Modes marked in ${\color{blue}blue}$ are with AI Detection enabled | JSON |
-| setDetectMode| \<mode\>| Enable/disable AI detection. If used without arguments, current mode is toggled(on/off). Otherwise set detection to specified mode, e.g. setDetectMode#mode=on | JSON |
+| setRecordMode| \<mode\>| Enable/disable recording. If used without arguments, current mode is toggled(on/off). Otherwise set recording to specified mode, e.g. setRecordMode#mode=recordOff_DetectOn <br>Available modes:<br>* recordOff_detectOff<br> * recordOn_detectOff<br> * ${\color{blue}recordOnEvent}$<br> * ${\color{blue}recordOn_DetectOn}$<br> * ${\color{blue}recordOff_DetectOn}$<br> Modes marked in ${\color{blue}blue}$ are with AI Detection enabled | JSON |
 | getConfig | NONE | read the current device configuration | JSON |
 | setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one.<br> ${\color{red}Config \space changes \space \space are \space only \space allowed \space when \space the \space ELOC \space is \space idle.}$<br> ${\color{red}No \space config \space changes \space are \space allowed \space during \space recording \space or \space detection}$ | NONE |
 | getStatus | NONE | read the current device status | JSON |
