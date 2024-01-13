@@ -1,4 +1,4 @@
-# Update procedure on Firmware side (Manual Update)
+# Update procedure from SD card (Manual Update)
 Quick guide on how to update the firmware of ELOC devices without the App. It involves an automated process initiated by specific files on an SD card.
 
 ## Preparation
