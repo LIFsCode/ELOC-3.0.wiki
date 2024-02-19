@@ -107,3 +107,41 @@ Response<br>
 | setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one.<br> ${\color{red}Config \space changes \space \space are \space only \space allowed \space when \space the \space ELOC \space is \space idle.}$<br> ${\color{red}No \space config \space changes \space are \space allowed \space during \space recording \space or \space detection}$ | NONE |
 | getStatus | NONE | read the current device status | JSON |
 | getHelp| NONE | Print all available command and their help as JSON | JSON |
+
+# ELOC Battery Calibration
+
+## General Calibration info
+
+The voltage measurement of the ELOC can be calibrated using 1 or more calibration points. The internal algorithm uses these calibration points to get a 2-point interpolation in between 2 points. If only 1 point is present than only a offset compensation is performed, otherwise a offset and gain correction. No extrapolation is poerformed, e.g. if all calibration points are higher than the actual voltage, only the next calibration point is used for offset compensation, but no gain is corrected.
+
+## Calibration commands
+
+| Command | Parameters | Description | Response |
+| ------------- | ------------- | ------------- | ------------- |
+| setBattery| mode| Following options are allowed:<br> * add: add an entry to the calibration set<br> * clear: clear the current calibration set | JSON |
+| setBattery| cal| the calibration entry to add (only useable with mode=add<br>Format: {"\<esp meas voltage\>\" : \<real voltage\>}<br> e.g. {"3.0":3.1} | JSON |
+| getBattery| mode| Following options are allowed:<br> * cal: returns the full calibration data list as JSON<br> * raw: returns the averaged uncalibrated raw value read from the battery pin as voltage | JSON |
+
+Example: <br>
+`setBattery#mode=add#cal={"3.0":3.1}`
+
+`getBattery#mode=cal`
+Response:
+`{"ecode" : 0, "error" : "ESP_OK", "cmd" : "getBattery", "payload" : {`
+  `"3.32": 3.29`
+`}}`
+ 
+`getBattery#mode=raw`
+Response:
+`{"ecode" : 0, "error" : "ESP_OK", "cmd" : "getBattery", "payload" : 3.34}`
+
+
+
+## Calibration process
+
+1. Start the ELOC in idle mode
+2. Measure the voltage on the battery connector. Make sure it is stable
+3. Read the raw voltage from the ELOC using `getBattery#mode=raw`
+4. Validate that the read raw voltage is in reasonable range
+5. Add an entry to the calibration list: `setBattery#mode=add#cal={"X.X":Y.Y}`where X.X is the ELOC measured raw voltage (4) and Y.Y is the actual voltage (2)
+6. Optional: Repeat steps 2-5 with different voltages to get better overall results.
