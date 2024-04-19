@@ -7,8 +7,9 @@ This is just an idea of how it should work. But things will be changed for sure 
 | Booting  | Alternating | Alternating  | Status LED and Battery LED alternating |
 | BT ready (not connected) | ON | Off | Status LED constantly ON |
 | BT connected | ON | ON | Status LED and Battery LED both ON |
-| Recording | Flashes (100ms per second) |  | Flashes for 30 seconds, reactivatable with knock sensor |
-| Detecting |  | Flashes (100ms per second) | Flashes for 30 seconds, reactivatable with knock sensor  |
+| Recording | Flashes (100ms per second) | OFF | Flashes for 30 seconds, reactivatable with knock sensor |
+| Detecting | OFF | Flashes (100ms per second) | Flashes for 30 seconds, reactivatable with knock sensor  |
+| Recording and Detecting | Flashes (100ms per second) | Flashes (100ms per second) | Flashes for 30 seconds, reactivatable with knock sensor  |
 | No SD card | flash fife times for 50ms every second | flash fife times for 50ms every second | Flashing at the sam time  |
 | Battery Low * | flash three times for 50ms every 5 seconds | flash three times for 50ms every 5 seconds | Flashing at the sam time  |
 | Firmware uploading/flashing | fast flashing | fast flashing | Both LEDs flash in a fast interval |
