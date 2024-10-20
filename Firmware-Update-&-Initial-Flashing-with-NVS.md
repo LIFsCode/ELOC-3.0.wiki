@@ -37,4 +37,32 @@ This process is automated in The [ELOC APP](https://play.google.com/store/apps/d
 
 Refer to the section "Status LEDs" for more details on LED indications during the update process.
 
+# Initial Flashing including NVS
+(Only interested for developers)
+
+## NVS preparation
+An `nvs.bin` file is generated with each build using data from the `nvs.csv` file (this file must be in the project root). For ELOC 3.2, the `nvs.csv` file should contain the following data:
+```csv
+`key,type,encoding,value `
+`factory,JLCPCB,,  `
+`hw_gen,data,u16,3  `
+`hw_rev,data,u16,2  `
+`serial,data,u32,2401000027 `
+```
+* **Factory:** Name of the assembly service, in this case, JLCPCB.
+* **hw_gen:** Hardware version number (3).
+* **hw_rev:** Hardware revision number (2).
+* **serial:** Date of production (Year and Month) + DeviceNumber (24 01 000027)
+
+The Python script `AutoFlasher.py` (also located in the root folder) will automatically increment the serial number and flash the `nvs.bin` file to the device.
+
+## How to flash Firmware and NVS
+
+1. Put the ESP32 into flashing mode.
+1. Run the script by entering python `./Autoflasher.py `in your terminal.
+1. The script reads the `nvs.csv` file and increments the serial number.
+1. It builds the project, generating both nvs.bin and firmware.bin.
+1. The `firmware.bin` is flashed first.
+1. After the `firmware.bin` is flashed, you must put the ESP32 back into flashing mode (you have about 10 seconds to do this).
+1. Once the ESP32 is back in flashing mode, the `nvs.bin` is flashed. After this, the process is complete.
 
