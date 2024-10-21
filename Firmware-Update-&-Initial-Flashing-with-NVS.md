@@ -66,3 +66,5 @@ The Python script `AutoFlasher.py` (also located in the root folder) will automa
 1. After the `firmware.bin` is flashed, you must put the ESP32 back into flashing mode (you have about 10 seconds to do this).
 1. Once the ESP32 is back in flashing mode, the `nvs.bin` is flashed. After this, the process is complete.
 
+Additional info can be found [here](https://github.com/LIFsCode/ELOC-3.0/issues/37#issue-1988185264) and in the [readme](https://github.com/LIFsCode/ELOC-3.0/blob/8cc4b9949c1cb9bd53aed99f9485e725fab7dcb0/eloc610LowPowerPartition/readme.txt#L21C1-L21C1).
+
