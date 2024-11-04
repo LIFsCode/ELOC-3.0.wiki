@@ -1,0 +1,61 @@
+#Tutorials
+## RAK Gateway to TTN
+**Gateway Side:**
+
+1. **Plug in the Gateway**  
+   - The Gateway will create a WiFi hotspot named "RAKxxxxx."
+   - Connect to this WiFi network and open a browser at [192.168.230.1](http://192.168.230.1).
+
+2. **Initial Setup**  
+   - Set a root password.
+   - Select your country and frequency band.
+
+3. **Connect to Local Network**  
+   - Click on the third icon (Network).
+   - Add the Gateway to your WiFi (if RJ45 is not connected).
+   - Reconnect to the Gateway through your WiFi.
+
+4. **Find Gateway EUI**  
+   - Click on the first icon in the left menu (Dashboard) and go to "Overview" to find the Gateway EUI.
+
+---
+
+**TTN (The Things Network) Side:**
+
+1. **Create a TTN Account**  
+   - Open the [TTN Console](https://console.thethingsnetwork.org/) and log in.
+   - Choose the "Europe" region (or your specific region if applicable).
+
+2. **Register the Gateway**  
+   - Go to **Gateway > Register Gateway**.
+   - Copy the Gateway EUI from the previous step and paste it into TTN.
+   - Choose a unique Gateway ID.
+   - Select the same frequency plan as your Gateway.
+   - Enable "Require Authentication Connection."
+   - Click **Register Gateway**.
+
+---
+
+**Gateway Side:**
+
+1. **Configure Basic Station Mode**  
+   - Click the second icon (Configuration).
+   - Select **Basic Station** mode.
+   - Choose **LNS Server** and add the TTN server URL in the format `wss://<server-url>` (e.g., `wss://au1.cloud.thethings.network`).
+   - Set port to **8887**.
+   - Select **TLS Server & Client Token Authentication**.
+
+2. **Add Authentication Certificate**  
+   - Download the certificate from [Let’s Encrypt](https://letsencrypt.org/certs/isrgrootx1.pem) and upload it to the Gateway.
+
+3. **Configure API Key in TTN**  
+   - Go to **API-keys** in TTN, then **Add API Key**.
+   - Grant specific rights and choose “Link as Gateway to Gateway server for traffic…”
+   - Generate the key, copy it, and add it to the Gateway settings.
+   - Save changes.
+
+---
+
+**Final Verification**
+
+- Back in TTN, verify that the Gateway has established a connection. You should see it as connected in the TTN Console.
