@@ -11,9 +11,9 @@
    - Select your country and frequency band.
 
 3. **Connect to Local Network**  
-   - Click on the third icon (Network).
-   - Add the Gateway to your WiFi (if RJ45 is not connected).
-   - Reconnect to the Gateway through your WiFi.
+   - Click on the third icon on the left sidebar (Network).
+   - Add the Gateway to your WiFi (if you haven't used RJ45).
+   - Reconnect to the Gateway through your WiFi (Get new IP address from access point).
 
 4. **Find Gateway EUI**  
    - Click on the first icon in the left menu (Dashboard) and go to "Overview" to find the Gateway EUI.
@@ -41,7 +41,7 @@
 1. **Configure Basic Station Mode**  
    - Click the second icon (Configuration).
    - Select **Basic Station** mode.
-   - Choose **LNS Server** and add the TTN server URL in the format `wss://<server-url>` (e.g., `wss://au1.cloud.thethings.network`).
+   - Choose **LNS Server** and add the TTN server URL in the format `wss://<server-url>` (e.g., `wss://au1.cloud.thethings.network`). You can find the URL in TTN Console under your Gateway Setting)
    - Set port to **8887**.
    - Select **TLS Server & Client Token Authentication**.
 
