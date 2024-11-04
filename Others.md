@@ -1,5 +1,5 @@
 # Tutorials
-## RAK Gateway to TTN
+## RAK Gateway (RAK7268V2) to TTN
 **Gateway Side:**
 
 1. **Plug in the Gateway**  
