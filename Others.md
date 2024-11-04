@@ -10,7 +10,7 @@
    - Set a root password.
    - Select your country and frequency band.
 
-3. **Connect to Local Network**  
+3. **Connect Gateway to Local Network**  
    - Click on the third icon on the left sidebar (Network).
    - Add the Gateway to your WiFi (if you haven't used RJ45).
    - Reconnect to the Gateway through your WiFi (Get new IP address from access point).
