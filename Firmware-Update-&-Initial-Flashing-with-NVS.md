@@ -58,6 +58,11 @@ The Python script `AutoFlasher.py` (also located in the root folder) will automa
 
 ## How to flash Firmware and NVS
 
+1. Open the Autoflasher.py and change line 120 and 152 to the correct COM port
+1. Adjust the Project directory in line 197
+1. Adjust the environment in line 203
+1. Adjust line 117 and 149 accordingly
+1. Check if esptool is installed 
 1. Put the ESP32 into flashing mode.
 1. Run the script by entering python `./Autoflasher.py `in your terminal.
 1. The script reads the `nvs.csv` file and increments the serial number.
