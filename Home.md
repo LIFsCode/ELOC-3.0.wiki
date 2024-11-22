@@ -12,9 +12,9 @@ A still unfinished documentation can be found [here](https://docs.google.com/doc
 * [Schematic ELOC 3.2](https://github.com/LIFsCode/ELOC-3.0/files/13625120/Schematic_EL.OC_2023-09-02.pdf)
 * [Schematic ELOC 3.0](https://github.com/LIFsCode/ELOC-3.0/files/13625124/Schematic_ELOC.3.00.-.With.DPDT_2023-03-19.pdf)
 
-### Schematics LoRa Module
+### Schematics LoRa Module:
 * [LoRa Module 0.3](https://github.com/user-attachments/files/17866413/LoRa_Module_Schematics.pdf)
-* LoRa Module 0.2 - The only difference i think is the cut out at the SMA adapter
+* LoRa Module 0.2 - The only difference to 0.3 is the GND cut out next to the the SMA adapter
 
 
 
