@@ -8,6 +8,7 @@ https://wildlifebug.com/
 A still unfinished documentation can be found [here](https://docs.google.com/document/d/1mOAnZIaeHaykN-4KjotSNLCEofvVJ_0nnXB2vbMB-fk/edit?usp=sharing)
 
 ### Schematics ELOC:
+* [Schematic ELOC 3.5](https://github.com/user-attachments/files/17898766/Schematic_EL-OC_2024-11-25.pdf)
 * [Schematic ELOC 3.3](https://github.com/LIFsCode/ELOC-3.0/files/13625126/Schematic_EL.OC_2023-11-17.pdf)
 * [Schematic ELOC 3.2](https://github.com/LIFsCode/ELOC-3.0/files/13625120/Schematic_EL.OC_2023-09-02.pdf)
 * [Schematic ELOC 3.0](https://github.com/LIFsCode/ELOC-3.0/files/13625124/Schematic_ELOC.3.00.-.With.DPDT_2023-03-19.pdf)
