@@ -7,15 +7,17 @@ https://wildlifebug.com/
 ## Hardware Description
 A still unfinished documentation can be found [here](https://docs.google.com/document/d/1mOAnZIaeHaykN-4KjotSNLCEofvVJ_0nnXB2vbMB-fk/edit?usp=sharing)
 
-### Schematics ELOC:
-* [Schematic ELOC 3.5](https://github.com/user-attachments/files/17898766/Schematic_EL-OC_2024-11-25.pdf)
+### Schematics and PCBs ELOC:
+* ELOC 3.5: [Schematic](https://github.com/user-attachments/files/17898766/Schematic_EL-OC_2024-11-25.pdf) - [PCB](https://github.com/user-attachments/files/18077232/PCB_ELOC-3.5_After-changing-parts_2024-12-10.pdf)
   * Changes to 3.3:
     * R24 changed to 100K to lower the max charge voltage (LiFePo) from 3.6 to 3.5V
     * J1 pinheader. RST and DTR got dedicated pins. 
     * U10 and most LEDs changed to a similar component due to shortage
-* [Schematic ELOC 3.3](https://github.com/LIFsCode/ELOC-3.0/files/13625126/Schematic_EL.OC_2023-11-17.pdf)
-* [Schematic ELOC 3.2](https://github.com/LIFsCode/ELOC-3.0/files/13625120/Schematic_EL.OC_2023-09-02.pdf)
-* [Schematic ELOC 3.0](https://github.com/LIFsCode/ELOC-3.0/files/13625124/Schematic_ELOC.3.00.-.With.DPDT_2023-03-19.pdf)
+* ELOC 3.3: [Schematic](https://github.com/LIFsCode/ELOC-3.0/files/13625126/Schematic_EL.OC_2023-11-17.pdf)
+* ELOC 3.2: [Schematic](https://github.com/LIFsCode/ELOC-3.0/files/13625120/Schematic_EL.OC_2023-09-02.pdf) - [PCB](https://github.com/user-attachments/files/18077254/PCB_ELOC-3.2_Eds-playground_2024-12-10.pdf)
+
+
+* ELOC 3.0: [Schematic](https://github.com/LIFsCode/ELOC-3.0/files/13625124/Schematic_ELOC.3.00.-.With.DPDT_2023-03-19.pdf)
 
 ### Schematics LoRa Module:
 * [LoRa Module 0.3](https://github.com/user-attachments/files/17866413/LoRa_Module_Schematics.pdf)
