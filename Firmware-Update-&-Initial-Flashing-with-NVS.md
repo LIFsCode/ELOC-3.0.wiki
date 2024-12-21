@@ -54,22 +54,21 @@ An `nvs.bin` file is generated with each build using data from the `nvs.csv` fil
 * **hw_rev:** Hardware revision number (2).
 * **serial:** Date of production (Year and Month) + DeviceNumber (24 01 000027)
 
-The Python script `AutoFlasher.py` (also located in the root folder) will automatically increment the serial number and flash the `nvs.bin` file to the device.
-
 ## How to flash Firmware and NVS
+There are two files in the root folder. Autoflasher.py and falshNVSonly.py.
+The `Autoflasher.py` will automatically increment the serial number in `NVS.csv`, build the project and flash both. The firmware.bin and nvs.bin
+In case the nvs.bin failed to flash. You can use `flashNVSonly.py` to flash only the nvs.bin.
 
-1. Open the Autoflasher.py and change line 120 and 152 to the correct COM port
-1. Adjust the Project directory in line 197
-1. Adjust the environment in line 203
-1. Adjust line 117 and 149 accordingly
-1. Check if esptool is installed 
-1. Put the ESP32 into flashing mode.
-1. Run the script by entering python `./Autoflasher.py `in your terminal.
-1. The script reads the `nvs.csv` file and increments the serial number.
-1. It builds the project, generating both nvs.bin and firmware.bin.
+**Procedure:**
+1. Open VScode and open terminal
+1. Check if esptool is installed (run `esptool`)
+1. Put the ESP32 into flashing mode (download mode).
+1. Run the script by entering python ` python3 ./Autoflasher.py `in your terminal.
+1. The script reads the `nvs.csv` file and increments the serial number automatically.
+1. It then builds the project, generating both nvs.bin and firmware.bin.
 1. The `firmware.bin` is flashed first.
-1. After the `firmware.bin` is flashed, you must put the ESP32 back into flashing mode (you have about 10 seconds to do this).
-1. Once the ESP32 is back in flashing mode, the `nvs.bin` is flashed. After this, the process is complete.
+1. After the `firmware.bin` is flashed, you must put the ESP32 back into flashing mode and hit `enter`.
+1. The `nvs.bin` is flashed. After this, the process is complete.
 
-Additional info can be found [here](https://github.com/LIFsCode/ELOC-3.0/issues/37#issue-1988185264) and in the [readme](https://github.com/LIFsCode/ELOC-3.0/blob/8cc4b9949c1cb9bd53aed99f9485e725fab7dcb0/eloc610LowPowerPartition/readme.txt#L21C1-L21C1).
+Additional info can be found [here](https://github.com/LIFsCode/ELOC-3.0/issues/37#issue-1988185264), [here](https://github.com/LIFsCode/ELOC-3.0/blob/LIFsCode/LoraWAN/eloc610LowPowerPartition/README-nvs.md) and in the [readme](https://github.com/LIFsCode/ELOC-3.0/blob/8cc4b9949c1cb9bd53aed99f9485e725fab7dcb0/eloc610LowPowerPartition/readme.txt#L21C1-L21C1).
 
