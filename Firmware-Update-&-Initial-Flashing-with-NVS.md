@@ -43,32 +43,46 @@ Refer to the section "Status LEDs" for more details on LED indications during th
 ## NVS preparation
 An `nvs.bin` file is generated with each build using data from the `nvs.csv` file (this file must be in the project root). For ELOC 3.2, the `nvs.csv` file should contain the following data:
 ```csv
-`key,type,encoding,value `
-`factory,JLCPCB,,  `
-`hw_gen,data,u16,3  `
-`hw_rev,data,u16,2  `
-`serial,data,u32,2401000027 `
+key,type,encoding,value 
+factory,JLCPCB,,  
+hw_gen,data,u16,3  
+hw_rev,data,u16,2  
+serial,data,u32,2401000027 `
+loraKeys,namespace,,  
+devEUI,data,hex2bin,70B3D57ED0062B25  
+appKey,file,hex2bin,LoraWAN_appKey.hex  
+nwkKey,file,hex2bin,LoraWAN_nwkKey.hex  
 ```
 * **Factory:** Name of the assembly service, in this case, JLCPCB.
 * **hw_gen:** Hardware version number (3).
 * **hw_rev:** Hardware revision number (2).
 * **serial:** Date of production (Year and Month) + DeviceNumber (24 01 000027)
+* **devEUI:** Unique Device ID for LoRa (70B3D57ED0062B25)
+* **appKey:** Unique ID for LoRa encryption (1A7CFA017A21044BE7DBC8AD1F6EE41A)
+* **nwkKey:** Unique ID for LoRa encryption (A5B47FA26747251A409AA1A967A35AA5)
+
+More info can be found in the [readme](https://github.com/LIFsCode/ELOC-3.0/blob/LIFsCode/LoraWAN/eloc610LowPowerPartition/README-nvs.md)
 
 ## How to flash Firmware and NVS
-There are two files in the root folder. `Autoflasher.py` and `flashNVSonly.py`.
-The `Autoflasher.py` will automatically increment the serial number in `NVS.csv`, build the project and flash both. The firmware.bin and nvs.bin.
+There are two files in the root folder. `Autoflasher.py` and `flashNVSonly.py`.#
+
+The `Autoflasher.py` will automatically:
+1. increment the serial number in `NVS.csv`
+1. build the project (firmware.bin and nvs.bin)
+1. flash both bin files
+
 In case the nvs.bin failed to flash. You can use `flashNVSonly.py` to flash only the nvs.bin.
 
 **Procedure:**
-1. Open VScode and open terminal
+1. Open VScode and open a terminal
 1. Check if esptool is installed (run `esptool`)
 1. Put the ESP32 into flashing mode (download mode).
-1. Run the script by entering python ` python3 ./Autoflasher.py `in your terminal.
+1. Run the script by entering ` python3 ./Autoflasher.py `in your terminal.
 1. The script reads the `nvs.csv` file and increments the serial number automatically.
 1. It then builds the project, generating both nvs.bin and firmware.bin.
 1. The `firmware.bin` is flashed first.
 1. After the `firmware.bin` is flashed, you must put the ESP32 back into flashing mode and hit `enter`.
-1. The `nvs.bin` is flashed. After this, the process is complete.
+1. The `nvs.bin` gets flashed. After this, the process is complete.
 
 Additional info can be found [here](https://github.com/LIFsCode/ELOC-3.0/issues/37#issue-1988185264), [here](https://github.com/LIFsCode/ELOC-3.0/blob/LIFsCode/LoraWAN/eloc610LowPowerPartition/README-nvs.md) and in the [readme](https://github.com/LIFsCode/ELOC-3.0/blob/8cc4b9949c1cb9bd53aed99f9485e725fab7dcb0/eloc610LowPowerPartition/readme.txt#L21C1-L21C1).
 
