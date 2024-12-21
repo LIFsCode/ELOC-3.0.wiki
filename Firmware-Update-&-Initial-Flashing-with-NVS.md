@@ -55,7 +55,7 @@ An `nvs.bin` file is generated with each build using data from the `nvs.csv` fil
 * **serial:** Date of production (Year and Month) + DeviceNumber (24 01 000027)
 
 ## How to flash Firmware and NVS
-There are two files in the root folder. Autoflasher.py and falshNVSonly.py.
+There are two files in the root folder. `Autoflasher.py` and `flashNVSonly.py`.
 The `Autoflasher.py` will automatically increment the serial number in `NVS.csv`, build the project and flash both. The firmware.bin and nvs.bin
 In case the nvs.bin failed to flash. You can use `flashNVSonly.py` to flash only the nvs.bin.
 
