@@ -47,15 +47,15 @@ key,type,encoding,value 
 factory,JLCPCB,,  
 hw_gen,data,u16,3  
 hw_rev,data,u16,2  
-serial,data,u32,2401000027 `
+serial,data,u32,2401000027 
 loraKeys,namespace,,  
 devEUI,data,hex2bin,70B3D57ED0062B25  
 appKey,file,hex2bin,LoraWAN_appKey.hex  
 nwkKey,file,hex2bin,LoraWAN_nwkKey.hex  
 ```
-* **Factory:** Name of the assembly service, in this case, JLCPCB.
-* **hw_gen:** Hardware version number (3).
-* **hw_rev:** Hardware revision number (2).
+* **Factory:** Name of the assembly service, in this case, JLCPCB
+* **hw_gen:** Hardware version number (3)
+* **hw_rev:** Hardware revision number (2)
 * **serial:** Date of production (Year and Month) + DeviceNumber (24 01 000027)
 * **devEUI:** Unique Device ID for LoRa (70B3D57ED0062B25)
 * **appKey:** Unique ID for LoRa encryption (1A7CFA017A21044BE7DBC8AD1F6EE41A)
@@ -68,8 +68,10 @@ There are two files in the root folder. `Autoflasher.py` and `flashNVSonly.py`.#
 
 The `Autoflasher.py` will automatically:
 1. increment the serial number in `NVS.csv`
+1. generate devEUI, appKey, nwkKey and add it to nvs.csv
+1. logs all generated numbers to keyfile.csv (Do not make public!)
 1. build the project (firmware.bin and nvs.bin)
-1. flash both bin files
+1. flashes both bin files to the ELOC
 
 In case the nvs.bin failed to flash. You can use `flashNVSonly.py` to flash only the nvs.bin.
 
