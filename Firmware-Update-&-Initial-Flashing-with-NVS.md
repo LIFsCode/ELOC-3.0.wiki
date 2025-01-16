@@ -8,7 +8,7 @@ Quick guide on how to update the firmware of ELOC devices without the App. It in
    - Obtain the new Firmware file (from [wildlifebug.com](https://wildlifebug.com/downloads/) or from the latest [release](https://github.com/LIFsCode/ELOC-3.0/releases))
    - Rename it to `elocupdate.bin`
    - Copy it to `/eloc/update` on your SD card
-- **Trigger File**: [ELOC App](https://play.google.com/store/apps/details?id=de.eloc.eloc_control_panel_2)
+- **Trigger File**: 
    - Create an empty file named `doUpdate.txt` in the `/eloc` folder
 
 ### Step 2: Initiate Update
