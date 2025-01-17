@@ -15,6 +15,7 @@ Quick guide on how to update the firmware of ELOC devices without the App. It in
 - Insert the SD with the update into the ELOC
 - Power on or restart the ELOC.
 - The device automatically detects `doUpdate.txt` and starts updating with `elocupdate.bin`.
+- After a few seconds both LEDs keep flashing till the update is completed (approx <1 minute)
 - Do not remove the SD card or power off the device during the update.
 
 ### Step 3: Confirm Update
