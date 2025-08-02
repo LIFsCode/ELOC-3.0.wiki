@@ -22,7 +22,7 @@ Quick guide on how to update the firmware of ELOC devices without the App. It in
 - After completion, the device restarts with the new firmware.
 - Successful updates remove `doUpdate.txt`.
 
-Ensure firmware compatibility with your ELOC device version.
+**BE AWARE:** The firmware update only works if the **build-date** of the new firmware is newer than the already installed firmware.
 
 # Automatic Firmware Update from APP (not implemented yet)
 
