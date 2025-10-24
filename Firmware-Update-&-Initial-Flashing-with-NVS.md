@@ -9,7 +9,7 @@ Quick guide on how to update the firmware of ELOC devices without the App. It in
    - Rename it to `elocupdate.bin`
    - Copy it to `/eloc/update` on your SD card
 - **Trigger File**: 
-   - Create an empty file named `doUpdate.txt` in the `/eloc` folder
+   - Create an empty text-file named `doUpdate.txt` in the `/eloc` folder _(On most Windows 10/11 machines. You must not use ".txt". Only write "doUpdate"._
 
 ### Step 2: Initiate Update
 - Insert the SD with the new firmware into the ELOC
