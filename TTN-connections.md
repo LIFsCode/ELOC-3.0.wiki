@@ -1,5 +1,5 @@
 # Tutorials
-## RAK Gateway (RAK7268V2) to TTN
+## Add RAK Gateway (RAK7268V2) to TTN
 **Gateway Side:**
 
 1. **Plug in the Gateway**  
@@ -59,3 +59,32 @@
 **Final Verification**
 
 - Back in TTN, verify that the Gateway has established a connection. You should see it as connected in the TTN Console.
+
+## Add End Device to TTN
+
+   - Open [TTN](https://console.cloud.thethings.network/) and select your region
+   - Click **Add End Device** and select the correct application for it
+
+   **End device type**
+   - Choose "Enter device specifics manually"
+   - Frequency plan for Indo: **Asia 920-923 Group 2** with only default channels and dwell time disabled
+   - LoRaWAN Specification: **1.1.0**
+   - RP002 Regional Parameters: **1.0.4**
+
+<img src="https://github.com/user-attachments/assets/53439fdc-04f4-47ac-8b29-6b2359ed5923" width="350">
+
+   **Provisioning information**
+   - **JoinEUI**: All zeros
+   - **DevEUI**: From ELOC-Serial-Data-Sheet
+   - **AppKey**: From ELOC-Serial-Data-Sheet
+   - **NwkKey**: From ELOC-Serial-Data-Sheet
+   - **End device ID**: `eloc-00123` *(TTN does not support underscore)*
+ Register End Device and done.
+
+## Troubleshooting
+**1. Dev Nonces too small**
+ - Select the Device in TTN
+ - Click **Settings**
+ - Expand **Join Settings**
+ - **Reset Used DevNonces**
+ - To prevent it happening enable **Reset join nonces**
