@@ -60,7 +60,7 @@
 
 - Back in TTN, verify that the Gateway has established a connection. You should see it as connected in the TTN Console.
 
-## Add End Device to TTN
+## Add ELOC to TTN
 
    - Open [TTN](https://console.cloud.thethings.network/) and select your region
    - Click **Add End Device** and select the correct application for it
@@ -71,15 +71,17 @@
    - LoRaWAN Specification: **1.1.0**
    - RP002 Regional Parameters: **1.0.4**
 
-<img src="https://github.com/user-attachments/assets/53439fdc-04f4-47ac-8b29-6b2359ed5923" width="350">
-
    **Provisioning information**
    - **JoinEUI**: All zeros
    - **DevEUI**: From ELOC-Serial-Data-Sheet
    - **AppKey**: From ELOC-Serial-Data-Sheet
    - **NwkKey**: From ELOC-Serial-Data-Sheet
    - **End device ID**: `eloc-00123` *(TTN does not support underscore)*
- Register End Device and done.
+
+Click "**Register End Device**" and done.
+
+**The frequency plan on the ELOC device must align with the selected frequency range on the TTN side** and can be adjusted using the [ELOC app](https://play.google.com/store/apps/details?id=de.eloc.eloc_control_panel_2&hl) under `Settings-LoRaWAN-Region`. In our case for Indonesia: "AS923_2"
+
 
 ## Troubleshooting
 **1. Dev Nonces too small**
