@@ -1,0 +1,207 @@
+
+# ELOC Configuration & Status Reference
+
+## Configuration (`getConfig`)
+
+The device configuration can be read via the `getConfig` Bluetooth command and set via `setConfig`. Configuration is stored as JSON and can also be placed on the SD card as `/sdcard/eloctest.txt` to override settings at boot.
+
+**Config loading priority:** SD card → SPIFFS → Code defaults
+
+---
+
+### `device` — Device Identity
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `fileHeader` | string | `"not_set"` | Custom header string written into WAV file metadata. Used to tag recordings with a project or deployment identifier. |
+| `locationCode` | string | `"unknown"` | Short code identifying the deployment location (e.g., `"site_A3"`). |
+| `locationAccuracy` | int | `99` | GPS accuracy of the location in meters. `99` = not set / unknown. |
+| `nodeName` | string | `"ELOC_NONAME"` | Unique name for this ELOC node. Used in Bluetooth device name and LoRa identification. |
+
+---
+
+### `config` — General Device Settings
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `secondsPerFile` | int | `6000` | Duration of each WAV recording file in seconds before a new file is started. |
+| `cpuMaxFrequencyMHZ` | int | `80` | Maximum CPU frequency in MHz. Must be ≥80 for SPI/SD card to work. Higher = more power, more processing. |
+| `cpuMinFrequencyMHZ` | int | `10` | Minimum CPU frequency in MHz when idle (used with dynamic frequency scaling). |
+| `cpuEnableLightSleep` | bool | `true` | Enable automatic light sleep during idle periods to save power. Note: I2S driver may prevent actual sleep during recording. |
+| `bluetoothEnableAtStart` | bool | `true` | Start Bluetooth on boot. Set `false` for unattended deployments to save power. |
+| `bluetoothEnableOnTapping` | bool | `true` | Enable Bluetooth when the LIS3DH accelerometer detects a double-tap (field activation). |
+| `bluetoothEnableDuringRecord` | bool | `true` | Keep Bluetooth active while recording. Set `false` to save power during long recordings. |
+| `bluetoothOffTimeoutSeconds` | int | `360` | Auto-disable Bluetooth after this many seconds of inactivity (no BT connection). `0` = never auto-off. |
+
+---
+
+### `config.logConfig` — Persistent SD Card Logging
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `logToSdCard` | bool | `false` | Enable writing ESP log messages to a rotating log file on SD card. |
+| `filename` | string | `"/sdcard/log/eloc.log"` | Path for the log file on SD card. |
+| `maxFiles` | int | `10` | Maximum number of rotated log files to keep. |
+| `maxFileSize` | int | `5242880` | Maximum size of each log file in bytes (default 5 MB). |
+
+---
+
+### `config.intruderCfg` — Intruder/Tamper Detection (Accelerometer)
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `enable` | bool | `false` | Enable intruder detection via the LIS3DH accelerometer. |
+| `threshold` | int | `5` | Number of accelerometer events required within the detection window to trigger an intruder alert. `0` = disabled. |
+| `windowsMs` | int | `2000` | Detection window in milliseconds. Events are counted within this sliding window. |
+
+---
+
+### `config.battery` — Battery Monitoring
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `updateIntervalMs` | int | `600000` | Interval between battery voltage readings in milliseconds (default 10 minutes). |
+| `avgSamples` | int | `10` | Number of ADC samples to average for each voltage reading. |
+| `avgIntervalMs` | int | `0` | Delay between individual ADC samples in milliseconds. `0` = read as fast as possible. |
+| `noBatteryMode` | bool | `false` | Set `true` when running from USB power only (no battery connected). Disables battery monitoring and low-battery warnings. |
+
+---
+
+### `config.lorawan` — LoRaWAN Communication
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `loraEnable` | bool | `true` | Enable LoRaWAN communication (SX1262 radio). |
+| `upLinkIntervalS` | int | `86400` | Interval between periodic status uplink messages in seconds (default 24 hours). |
+| `loraRegion` | string | `"AS923_2"` | LoRaWAN frequency plan region (e.g., `"EU868"`, `"US915"`, `"AS923_2"`). |
+| `eventCooldownS` | int | `900` | Minimum seconds between event LoRa messages (default 15 min). `0` = legacy mode (send on every detection). |
+| `eventEndTimeoutS` | int | `300` | Seconds without a detection before an active event is considered ended (default 5 min). |
+
+---
+
+### `config.inference` — AI Inference (Edge Impulse)
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `threshold` | int | `85` | AI confidence threshold (0–100). A detection is counted when confidence ≥ this value. E.g., `85` = 0.85 confidence. |
+| `observationWindowS` | int | `10` | Observation window in seconds. Detections are counted within this rolling window. |
+| `requiredDetections` | int | `5` | Number of detections required within the observation window to trigger an event. |
+
+---
+
+### `config.dutyCycle` — Duty-Cycle Deep Sleep
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `enable` | bool | `true` | Enable duty-cycle mode: alternate between deep sleep and active AI inference for battery life extension. |
+| `sleepDurationS` | int | `120` | Deep sleep duration in seconds (range: 60–900). |
+| `awakeDurationS` | int | `30` | Active inference duration in seconds per wake cycle (range: 20–120). |
+
+---
+
+### `mic` — Microphone & Audio Settings
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `MicType` | string | `"ns"` | Microphone type identifier. `"ns"` = not set. Used for metadata tagging. |
+| `MicVolume2_pwr` | int | `-4` | Digital gain exponent. Each `+1` = ×2 amplitude (+6 dB), each `-1` = ÷2 amplitude (−6 dB). Defaults: ICS-43434=`-4`, DMM-4026-B-I2S-R=`-3`, SPH0645=`-3`. |
+| `MicSampleRate` | int | `16000` | Audio sample rate in Hz. Supported: 4000–51600. APLL unreliable below 16000. |
+| `MicUseAPLL` | bool | `true` | Use the Audio PLL for more accurate I2S clock generation. Recommended `true` for ≥16 kHz. |
+| `MicChannel` | string | `"Right"` | I2S channel selection: `"Left"`, `"Right"`, or `"Stereo"`. Depends on mic wiring (WS pin high/low). |
+
+---
+
+## Status (`getStatus`)
+
+The device status is read via the `getStatus` Bluetooth command. All values are runtime/dynamic — they reflect the current device state. Values shown below are examples.
+
+---
+
+### `battery` — Battery State
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `type` | string | `"LiFePo"` | Detected battery chemistry (`"LiFePo"`, `"LiPo"`, or `"none"`). |
+| `state` | string | `"normal"` | Battery state (`"normal"`, `"low"`, `"empty"`, `"full"`, `"no battery"`). |
+| `SoC[%]` | float | `85.3` | State of Charge — estimated battery percentage remaining. |
+| `voltage[V]` | float | `3.28` | Current battery voltage reading (calibrated if calibration data available). |
+
+---
+
+### `session` — Current Recording Session
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `identifier` | string | `"20260218_141500"` | Session folder name on SD card. Format: `YYYYMMDD_HHMMSS`. Persisted across duty-cycle sleep cycles. |
+| `recordingState.val` | int | `4` | Recording state enum value. See mapping below. |
+| `recordingState.state` | string | `"recordOff_detectOn"` | Human-readable recording state name. |
+| `recordingTime[h]` | float | `0.0` | Hours of audio recorded since the last recording start. |
+
+**Recording state enum values:**
+
+| val | state | Description |
+|-----|-------|-------------|
+| 0 | `recInvalid` | Invalid/error state |
+| 1 | `recordOff_detectOff` | Idle — no recording, no AI |
+| 2 | `recordOn_detectOff` | Recording only (no AI) |
+| 3 | `recordOn_detectOn` | Recording + AI inference |
+| 4 | `recordOff_detectOn` | AI inference only (no recording) — typical for duty-cycle patrol mode |
+| 5 | `recordOnEvent` | Event-triggered recording — AI detects, then records a single clip |
+
+---
+
+### `session.detection` — AI Detection Status
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `state` | bool | `true` | Whether AI inference is currently enabled/running. |
+| `detectingTime[h]` | float | `0.125` | Total hours the AI has been actively inferring this session. |
+| `detectedEvents` | int | `3` | Number of AI detection events triggered this session. |
+| `aiModel` | string | `"Chain_ELOC"` | Name of the loaded Edge Impulse model. Empty string if AI not included in build. |
+
+---
+
+### `device` — Device Info
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `firmware` | string | `"ELOC_V1.41"` | Firmware version string. |
+| `Uptime[h]` | float | `0.5` | Hours since last boot/wake. |
+| `totalRecordingTime[h]` | float | `2.345` | Total hours of audio recorded since last reboot (across all sessions). |
+| `SdCardSize[GB]` | float | `29.72` | Total SD card capacity in GB. |
+| `SdCardFreeSpace[GB]` | float | `25.18` | Remaining free space on SD card in GB. |
+| `SdCardFreeSpace[%]` | float | `84.72` | Remaining free space as a percentage. |
+
+---
+
+# Adjust Settings
+
+The config loading priority is:
+
+1. __SD card__ → `/sdcard/eloctest.txt` (highest priority)
+2. __SPIFFS__ → `/spiffs/eloc.config` (fallback)
+3. __Code defaults__ (built-in if no file found)
+
+
+## From Android app
+Download the [ELOC Control Panel](https://play.google.com/store/apps/details?id=de.eloc.eloc_control_panel_2&hl=en) (Android only), connect to the ELOC and click the gear icon on the top right corner to find all the settings.
+
+## From SD card 
+
+To force the ELOC booting with specific settings. You can add a `eloctest.txt` file to the root of the SD card. The ELOC checks during every boot for this file and adjusts the settings accordingly. The structure in this file is same as the JSON structure for `getConfig.json`
+You only need to include the fields you want to change — the rest will use defaults. For example, to just change the mic sample rate and enable LoRa:
+
+```json
+{
+  "mic": {
+    "MicSampleRate": 32000
+  },
+  "config": {
+    "lorawan": {
+      "loraEnable": true
+    }
+  }
+}
+```
+
+__Note:__ Changes made via Android APP (Bluetooth `setConfig` command) are written back to SPIFFS (`/spiffs/eloc.config`), not to the SD card file. The SD card file always takes priority over SPIFFS on the next boot. So after you change settings in the app and then reboot the ELOC. The settings from the SD card will overwrite your settings made from the app.
