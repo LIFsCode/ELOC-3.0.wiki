@@ -155,3 +155,5 @@ Click "**Register End Device**" and done.
  - Expand **Join Settings**
  - **Reset Used DevNonces**
  - To prevent it happening enable **Reset join nonces**
+ - Expand **Network Layer**
+ - **Reset session and MAC state**
