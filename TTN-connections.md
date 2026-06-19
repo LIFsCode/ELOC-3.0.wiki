@@ -62,6 +62,69 @@
 
 ---
 
+## Schedule a Nightly Gateway Reboot (RAK7268)
+
+A periodic reboot keeps the gateway and its LoRa packet forwarder healthy on long unattended deployments. WisGateOS 2 (the RAK7268V2/CV2 OS) has **no scheduled-reboot button in the web UI**, so we set it up with a one-line cron job over SSH. The example below reboots every night at **04:00** local gateway time.
+
+> ⚠️ A reboot drops LoRa traffic for ~1–2 minutes while the gateway restarts. Unconfirmed uplinks sent during that window are lost, so pick a quiet hour.
+
+**1. SSH into the gateway**
+
+WisGateOS 2 has SSH (Dropbear) listening on the LAN by default — there is no on/off toggle to find in the UI. Just connect:
+
+```sh
+ssh root@<gateway-ip>
+```
+
+- **User:** `root`
+- **Password:** the same login password you set for the web UI on first boot (there is no factory default).
+
+**2. Add the cron job**
+
+```sh
+crontab -e
+```
+
+This opens the **vi** editor. Add this line (minute 0, hour 4, every day):
+
+```
+0 4 * * * /sbin/reboot
+```
+
+**How to save and exit vi:**
+1. Press `i` to enter insert mode, then type (or paste) the line.
+2. Press `Esc` to leave insert mode.
+3. Type `:wq` and press `Enter` to **w**rite and **q**uit.
+
+(To quit *without* saving, press `Esc` then type `:q!` and `Enter`. Note: `crontab -r` is a different command that **removes the entire crontab** — don't use it to exit the editor.)
+
+The crontab is stored in `/etc/crontabs/root` and **persists across reboots and firmware upgrades** (but not a factory reset).
+
+**3. Enable and start the cron daemon**
+
+On WisGateOS/OpenWRT the cron service is sometimes off by default. Enable it so it starts on boot, then start it now:
+
+```sh
+/etc/init.d/cron enable
+/etc/init.d/cron start
+```
+
+If you edit the crontab again later, run `/etc/init.d/cron restart` so it re-reads the file.
+
+**4. Verify**
+
+```sh
+crontab -l                 # should show the 0 4 * * * line
+/etc/init.d/cron status    # should report running
+logread | grep cron        # cron activity in the system log
+```
+
+To test without waiting until 4 AM, temporarily set the time a couple of minutes ahead (e.g. `15 14 * * * /sbin/reboot`), confirm the gateway reboots, then change it back to `0 4 * * *`.
+
+> **Time zone:** cron uses the gateway's local clock. Check **Settings → Date & Time** (or run `date`) and make sure NTP is working, otherwise "4 AM" will drift over time.
+
+---
+
 ## Add ELOC to TTN
 
    - Open [TTN](https://console.cloud.thethings.network/) and select your region
