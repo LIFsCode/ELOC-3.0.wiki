@@ -62,7 +62,7 @@
 
 ---
 
-## Schedule a Nightly Gateway Reboot (RAK7268)
+## Schedule a Nightly Gateway Reboot
 
 A periodic reboot keeps the gateway and its LoRa packet forwarder healthy on long unattended deployments. WisGateOS 2 (the RAK7268V2/CV2 OS) has **no scheduled-reboot button in the web UI**, so we set it up with a one-line cron job over SSH. The example below reboots every night at **04:00** local gateway time.
 
