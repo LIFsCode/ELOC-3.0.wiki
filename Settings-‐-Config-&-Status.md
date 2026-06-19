@@ -174,6 +174,18 @@ The device status is read via the `getStatus` Bluetooth command. All values are 
 
 ---
 
+### `lora` — LoRaWAN Link Status
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `enabled` | bool | `true` | Whether LoRa is enabled in the config (`config.lorawan.loraEnable`). |
+| `joined` | bool | `true` | Whether the device has successfully joined the LoRaWAN network. |
+| `hasSignalInfo` | bool | `true` | Whether signal-quality data (RSSI/SNR) is available. The `RSSI[dBm]` and `SNR[dB]` fields are only present when this is `true`. |
+| `RSSI[dBm]` | float | `-85.5` | Received signal strength of the last downlink, in dBm. Only present when `hasSignalInfo` is `true`. |
+| `SNR[dB]` | float | `7.2` | Signal-to-noise ratio of the last downlink, in dB. Only present when `hasSignalInfo` is `true`. |
+
+---
+
 # Adjust Settings
 
 The config loading priority is:
