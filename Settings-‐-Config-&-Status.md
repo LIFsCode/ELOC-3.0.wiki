@@ -111,6 +111,26 @@ The device configuration can be read via the `getConfig` Bluetooth command and s
 
 ---
 
+### Applying changes — live vs. restart required
+
+Most settings changed via `setConfig` take effect immediately. Some are only read once at boot, so they
+require a device restart to take effect. The Android app knows this list and shows a **"Device Restart
+Required"** popup after changing one of them, offering to reboot the device via the [`reboot` command](ELOC-3.0-App-Interface#list-of-available-commands-and-responses).
+
+**Apply live (no restart needed):** `secondsPerFile`, `cpuMaxFrequencyMHZ` / `cpuMinFrequencyMHZ` /
+`cpuEnableLightSleep`, `logConfig.*`, `bluetoothEnableOnTapping` / `bluetoothEnableDuringRecord` /
+`bluetoothOffTimeoutSeconds`, `intruderCfg.*`, `battery.noBatteryMode`, `lorawan.upLinkIntervalS`,
+`inference.*`, `dutyCycle.*`. Disabling `lorawan.loraEnable` also applies live.
+
+**Requires a restart:** all `mic.*` fields (`MicSampleRate`, `MicUseAPLL`, `MicChannel`,
+`MicVolume2_pwr`), `bluetoothEnableAtStart`, the `battery` averaging fields (`avgSamples`,
+`updateIntervalMs`, `avgIntervalMs`), `lorawan.loraRegion`, and **enabling** `lorawan.loraEnable`.
+
+> Note: while LoRa is enabled, dynamic frequency scaling and light sleep are forced off regardless of the
+> `cpu*` settings, so those CPU fields have no visible effect until LoRa is disabled.
+
+---
+
 ## Status (`getStatus`)
 
 The device status is read via the `getStatus` Bluetooth command. All values are runtime/dynamic — they reflect the current device state. Values shown below are examples.

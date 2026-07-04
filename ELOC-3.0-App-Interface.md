@@ -107,6 +107,7 @@ Response<br>
 | setConfig | JSON | update the current device configuration. <br>A subset of the full config may be written ans is merged to the existing one.<br> ${\color{red}Config \space changes \space \space are \space only \space allowed \space when \space the \space ELOC \space is \space idle.}$<br> ${\color{red}No \space config \space changes \space are \space allowed \space during \space recording \space or \space detection}$ | NONE |
 | getStatus | NONE | read the current device status | JSON |
 | getHelp| NONE | Print all available command and their help as JSON | JSON |
+| reboot | NONE | Restart the ELOC device. The command response is sent first, then the device restarts ~1 second later (so the Bluetooth response reaches the app before the connection drops). Used by the app after changing a setting that only takes effect at boot (e.g. microphone sample rate, `bluetoothEnableAtStart`, `loraRegion`). | JSON |
 
 # ELOC Battery Calibration
 
