@@ -185,12 +185,37 @@ The device status is read via the `getStatus` Bluetooth command. All values are 
 
 | Field | Type | Example | Description |
 |-------|------|---------|-------------|
-| `firmware` | string | `"ELOC_V1.41"` | Firmware version string. |
+| `firmware` | string | `"ELOC-P_V1.54"` | Firmware version string. |
+| `fwUpdateProto` | int | `1` | Bluetooth firmware-update protocol version. Present since V1.47; the app gates its update UI on this. |
+| `buildVariant` | string | `"ei"` | Build flavour: `"ei"` (Edge Impulse AI included) or `"no-ai"`. The app picks the matching release binary from this. |
+| `otaSlotSize` | int | `3145728` | Size in bytes of the inactive OTA partition (the largest image that can be flashed over BT). |
 | `Uptime[h]` | float | `0.5` | Hours since last boot/wake. |
 | `totalRecordingTime[h]` | float | `2.345` | Total hours of audio recorded since last reboot (across all sessions). |
+| `time` | string | `"2026-07-21 14:32:05"` | Current device clock as a human-readable **local**-time string (timezone applied). |
+| `epoch` | int | `1784824325` | Current device clock as a raw **UTC** epoch (seconds), so the app can detect drift against its own clock. |
+| `timeSource` | string | `"gps"` | Who last set the wall clock: `"gps"` (disciplined by a GPS fix), `"app"` (set by the phone over Bluetooth), or `"build"` (never set — still at firmware build time). Since V1.54. Absent on older firmware. |
+| `tzSource` | string | `"gps"` | Where the active timezone came from: `"app"` (set over Bluetooth, highest precedence), `"gps"` (derived from GPS-fix longitude), or `"default"` (compile-time `TIMEZONE_OFFSET`). Since V1.54. Absent on older firmware. |
 | `SdCardSize[GB]` | float | `29.72` | Total SD card capacity in GB. |
 | `SdCardFreeSpace[GB]` | float | `25.18` | Remaining free space on SD card in GB. |
 | `SdCardFreeSpace[%]` | float | `84.72` | Remaining free space as a percentage. |
+
+---
+
+### `gps` — On-board GNSS Status
+
+The ELOC's own GPS module (ATGM336H). To save power it runs in short **bursts** — powered on only long enough to grab a fresh fix, then gated off until the next re-sync interval (~1 h) — **except while a Bluetooth client (the app) is connected, when it is held powered continuously** so the app sees live data (since V1.54).
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `present` | bool | `true` | Whether GPS is compiled into this build (`USE_GPS`). When `false`, no other `gps` fields are sent. |
+| `powered` | bool | `true` | Whether the module is powered/running right now. It is off between bursts, so this is `false` most of the time on an unconnected device. |
+| `hasFix` | bool | `true` | Whether there is a **live** position fix — i.e. a fresh solution updated within the last ~3 s. Since V1.54 this is live-gated: it correctly returns to `false` when the sky view is lost. **On firmware ≤ V1.53 this latched `true` forever after the first fix** and could report a fix with 0 satellites. |
+| `satellites` | int | `9` | Number of satellites currently tracked. Updates live; drops to `0` when the sky view is lost. |
+| `timeSynced` | bool | `true` | Whether the device clock has ever been corrected from GPS UTC this power session. |
+| `fixAge[s]` | int | `2` | Seconds since the position fix was last updated, or `-1` if the module has never had a fix. A large value with `hasFix:false` means the last-known `lat`/`lon` below are stale. Since V1.54. |
+| `hdop` | float | `1.2` | Horizontal Dilution of Precision of the current live solution; `0.0` when there is no live fix. The app estimates horizontal accuracy as roughly `hdop × 5 m`. Since V1.54. |
+| `lat` | float | `3.567123` | Latitude of the **last-known** fix (6 dp). Gated on a *latched* fix, so it may still be present while the live `hasFix` above is `false` (e.g. GPS just powered down, or the fix was lost indoors). Only present once a fix has ever been obtained. |
+| `lon` | float | `98.678456` | Longitude of the last-known fix (6 dp). Same presence rule as `lat`. |
 
 ---
 
