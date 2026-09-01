@@ -53,6 +53,11 @@ The device configuration can be read via the `getConfig` Bluetooth command and s
 | `enable` | bool | `false` | Enable intruder detection via the LIS3DH accelerometer. |
 | `threshold` | int | `5` | Number of accelerometer events required within the detection window to trigger an intruder alert. `0` = disabled. |
 | `windowsMs` | int | `2000` | Detection window in milliseconds. Events are counted within this sliding window. |
+| `alarmIntervalS` | int | `600` | Seconds between LoRa alarm uplinks (each carrying the device's GPS position) while an alarm is active **and the device is moving**. Clamped to a 60 s minimum. Since V1.43. |
+| `idleIntervalS` | int | `3600` | Seconds between alarm uplinks once the device has been **still for 5 minutes** — at which point the GPS is powered down and the last known position is repeated. Only used when greater than `alarmIntervalS`; set it equal or lower to switch the power saving off. Since V1.70. |
+
+Detection is a **24/7-only** feature: it is disabled automatically whenever `dutyCycle.enable` is set.
+See [[Intruder Detection]] for what the alarm does, what rangers see, and the LoRa payload.
 
 ---
 
@@ -228,6 +233,24 @@ The ELOC's own GPS module (ATGM336H). To save power it runs in short **bursts** 
 | `hasSignalInfo` | bool | `true` | Whether signal-quality data (RSSI/SNR) is available. The `RSSI[dBm]` and `SNR[dB]` fields are only present when this is `true`. |
 | `RSSI[dBm]` | float | `-85.5` | Received signal strength of the last downlink, in dBm. Only present when `hasSignalInfo` is `true`. |
 | `SNR[dB]` | float | `7.2` | Signal-to-noise ratio of the last downlink, in dB. Only present when `hasSignalInfo` is `true`. |
+
+---
+
+### `intruder` — Intruder Alarm Status
+
+Whether the knock-based anti-theft alarm is armed and whether it is firing right now. Added in V1.69;
+older firmware sends no `intruder` section at all. See [[Intruder Detection]] for the full picture.
+
+| Field | Type | Example | Description |
+|-------|------|---------|-------------|
+| `enabled` | bool | `true` | `config.intruderCfg.enable` as configured. |
+| `armed` | bool | `true` | Effective state. `false` in duty-cycle mode even when `enabled` is `true`, because detection cannot run through deep sleep. |
+| `alarmActive` | bool | `false` | An alarm is currently latched. It stays latched until detection is switched off or the device reboots. |
+| `sirenActive` | bool | `false` | The buzzer is still sounding. Goes `false` 5 minutes after the trigger while `alarmActive` stays `true`. |
+| `alarmAge[s]` | int | `0` | Seconds since the alarm triggered; `0` when there is no alarm. |
+| `alarmInterval[s]` | int | `600` | Configured uplink cadence while the device is moving. |
+| `idleInterval[s]` | int | `3600` | Configured cadence while it is parked. Since V1.70 — its absence is how the app knows `moving` is not reported. |
+| `moving` | bool | `false` | Whether the device is currently being moved. Since V1.70; only meaningful while `alarmActive` is `true`. |
 
 ---
 

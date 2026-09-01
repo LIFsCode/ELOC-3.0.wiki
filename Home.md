@@ -36,3 +36,11 @@ By default it is configured, to enable BT on startup. It will automatically shut
 
 The ELOC App is available on [Google Playstore](https://play.google.com/store/apps/details?id=de.eloc.eloc_control_panel_2)
 
+
+## Intruder Detection (anti-theft)
+
+The ELOC can notice that it is being handled or taken down, sound a siren, and report its own GPS
+position over LoRa so a team can follow where it is being taken.
+
+[[Intruder Detection]]
+
