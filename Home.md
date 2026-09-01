@@ -44,3 +44,11 @@ position over LoRa so a team can follow where it is being taken.
 
 [[Intruder Detection]]
 
+
+## LoRa Signal Survey (coverage mapper)
+
+Walk or drive a route and find out where a gateway can actually hear an ELOC — before you commit to a
+deployment site. The device maps coverage as it goes, beeps the signal strength on demand, and leaves
+a KML/GPX on the SD card that opens in Locus Map or Avenza.
+
+[[LoRa Signal Survey]]

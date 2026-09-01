@@ -104,6 +104,35 @@ See [[Intruder Detection]] for what the alarm does, what rangers see, and the Lo
 
 ---
 
+### `config.surveyCfg` — LoRa Signal Survey (coverage mapper)
+
+Firmware V1.72+. Walk or drive a route and map where a gateway can hear the device. Full procedure,
+what the beeps mean and what files you get: [[LoRa Signal Survey]].
+
+| Field | Type | Default | Description |
+|-------|------|---------|-------------|
+| `enable` | bool | `false` | Start/stop a survey session. **Persists across a reboot** — an enabled survey resumes on its own and takes a reading straight away, so switch it off when you are done. Requires a joined LoRaWAN session and a mounted SD card. |
+| `minDistanceM` | int | `25` | Send a point once the device has moved this far, in metres (range: 5–5000). This is what sets the resolution of the map: **25 m walking, 100 m driving**. A device standing still costs nothing. |
+| `minIntervalS` | int | `10` | Floor on the time between points, in seconds (range: 5–3600). Only a floor — the per-spreading-factor duty-cycle limit below always wins over it. |
+| `startSF` | int | `7` | Spreading factor the survey starts on (7–12). **Leave at 7**: it maps the worst case and converts to every higher setting by a fixed offset. |
+| `adaptiveSF` | bool | `true` | Step up to SF9 → SF10 → SF12 after two unanswered link checks, and back down after two healthy ones — so the boundary still gets mapped once SF7 stops reaching. |
+| `linkCheckEveryN` | int | `24` | Ask the network for a signal reading every Nth point (0 = only when you press *Measure here*). At 24 a two-hour session uses about ten downlinks, which is the whole daily fair-use allowance. |
+| `audio` | bool | `true` | Beep the reading after every link check. See [[Status LEDs and Buzzer]]. |
+| `buttonUplink` | bool | `true` | GPIO0 forces one extra point at the current position. Costs no downlink and returns no reading — it just makes sure this spot is recorded. |
+| `sessionTimeoutMin` | int | `120` | Hard stop, in minutes (range: 1–1440). A forgotten survey would otherwise keep transmitting and flatten the battery. |
+| `maxUplinksPerDay` | int | `400` | Transmission budget per local day; the session stops when it runs out. Counters survive a reboot. |
+| `maxDownlinksPerDay` | int | `20` | Signal-reading budget per local day. When it runs out the survey keeps mapping but stops answering *Measure here*. |
+
+The device also enforces its own minimum interval per spreading factor, which always overrides
+`minIntervalS`: **SF7 10 s, SF9 25 s, SF10 45 s, SF12 180 s**. So a longer-range setting
+automatically produces fewer points, with no action needed.
+
+While a survey is running the device **suspends recording, AI detection, the intruder alarm and
+duty-cycle sleep**, and the LoRa heartbeat and event messages are held back — nothing else competes
+for the airtime budget.
+
+---
+
 ### `mic` — Microphone & Audio Settings
 
 | Field | Type | Default | Description |
@@ -125,7 +154,7 @@ Required"** popup after changing one of them, offering to reboot the device via 
 **Apply live (no restart needed):** `secondsPerFile`, `cpuMaxFrequencyMHZ` / `cpuMinFrequencyMHZ` /
 `cpuEnableLightSleep`, `logConfig.*`, `bluetoothEnableOnTapping` / `bluetoothEnableDuringRecord` /
 `bluetoothOffTimeoutSeconds`, `intruderCfg.*`, `battery.noBatteryMode`, `lorawan.upLinkIntervalS`,
-`inference.*`, `dutyCycle.*`. Disabling `lorawan.loraEnable` also applies live.
+`inference.*`, `dutyCycle.*`, `surveyCfg.*`. Disabling `lorawan.loraEnable` also applies live.
 
 **Requires a restart:** all `mic.*` fields (`MicSampleRate`, `MicUseAPLL`, `MicChannel`,
 `MicVolume2_pwr`), `bluetoothEnableAtStart`, the `battery` averaging fields (`avgSamples`,

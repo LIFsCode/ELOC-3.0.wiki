@@ -29,6 +29,7 @@ This is just an idea of how it should work. But things will be changed for sure 
 | **Detecting**            |   392 (G4)        |          |            | play every second for 5 times (fade out possible?) |
 | **Battery Low**          | 261 (C4)            | 98 (G2)            |   | play twice, sweep 0.5 sec, triggered by knock sensor    |
 | **Intruder alarm*** | 600 sweeping to 1800 |  |  | Rising sweep over 1 s, then 200 ms of silence, repeated for 30 seconds from the trigger (V1.71; 5 minutes in V1.69/V1.70, a single 494 Hz beep before that). |
+| **Signal survey reading** | 175 / 440 / 587 / 740 / 880 / 1175 | | | Spoken as a **count**: level N = N short beeps of 70 ms, with the pitch rising too. "No answer" is one long 400 ms tone at 175 Hz. One extra short tick at 1568 Hz means two or more gateways heard the transmission. See below. |
 | Press GPIO0 >5 sec or send "indi" via BT serial         |EFGC DEF GABF AABCDE EFGC DEF GABF AABCDE EFGC DEF GGED GED GED GFEDC | |  |   Play Indiana Jones theme       |
 
 *The accelerometer going crazy means someone is handling the device. The siren is there to startle
@@ -36,3 +37,26 @@ them and to help anyone nearby locate it. It stops after 30 seconds so a device 
 off does not flatten its battery or keep announcing its position — but **the alarm itself continues**,
 reporting the device's GPS position over LoRa until it is cleared. Requires 24/7 mode (not duty
 cycle) and `intruderCfg.enable`. Full description: [[Intruder Detection]]
+
+## Signal survey reading
+
+While a [[LoRa Signal Survey]] is running, the device beeps a reading after every link check — the
+ones you request with *Measure here*, and the periodic automatic ones. **Count the beeps: more beeps
+and a higher pitch is better signal.**
+
+| You hear | Level | Meaning |
+|---|---|---|
+| One long low tone, 175 Hz, 400 ms | — | **No answer.** In practice: out of range. |
+| 1 short beep, 440 Hz | 1 | Marginal — packets will drop here |
+| 2 short beeps, 587 Hz | 2 | Weak |
+| 3 short beeps, 740 Hz | 3 | Usable |
+| 4 short beeps, 880 Hz | 4 | Good |
+| 5 short beeps, 1175 Hz | 5 | Excellent |
+| …followed by one short 1568 Hz tick | | Two or more gateways heard it — a better site than one that only reaches a single gateway |
+
+The count is deliberate rather than a rising pitch alone: people count reliably and judge absolute
+pitch badly, and a count needs no reference tone to interpret. These frequencies avoid the ones
+already in use above.
+
+> **Wait for the beep to finish before knocking on the device.** The buzzer shakes the accelerometer,
+> so knocks are ignored while it sounds and for about a second afterwards.
