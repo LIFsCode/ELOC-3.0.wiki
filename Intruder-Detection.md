@@ -36,8 +36,8 @@ you can keep using the knock-to-connect gesture as usual.
 | | |
 |---|---|
 | **Immediately** | The buzzer starts a rising **siren** — a tone sweeping up over a second, a short silence, over and over. A LoRa alarm message with the device's GPS position goes out straight away. |
-| **For 5 minutes** | The siren keeps sounding. It is meant to startle whoever picked the device up and to help anyone nearby find it. |
-| **After 5 minutes** | **The siren stops. The alarm does not.** A device being carried off should not keep beeping for hours — that flattens the battery and tells the thief exactly where it is. It keeps reporting silently. |
+| **For 30 seconds** | The siren keeps sounding. It is meant to startle whoever picked the device up and to help anyone nearby find it. |
+| **After 30 seconds** | **The siren stops. The alarm does not.** A device being carried off should not keep beeping — that flattens the battery and tells the thief exactly where it is. It keeps reporting silently. |
 | **While it is moving** | A position message every **10 minutes** (default), with the GPS running so each position is fresh. |
 | **Once it has been still for 5 minutes** | The GPS is powered **off** and the device reports every **hour** instead, repeating its last known position. It never goes silent — a device that stops transmitting could equally have been destroyed, and you would not be able to tell the difference. |
 | **When it is moved again** | GPS back on, back to the 10-minute cadence, within a couple of minutes. |
@@ -72,7 +72,7 @@ The Intruder Detection card has an **Alarm** row:
 | Shows | Meaning |
 |---|---|
 | `Not triggered` | Armed, nothing has happened. |
-| `ACTIVE · siren on (2m)` | Alarm went off 2 minutes ago, siren still sounding. |
+| `ACTIVE · siren on (12s)` | Alarm went off 12 seconds ago, siren still sounding. |
 | `ACTIVE · moving (18m)` | Alarm 18 minutes ago, siren finished, device still being carried. |
 | `ACTIVE · parked (3h 20m)` | Alarm 3 h 20 min ago, device sitting still somewhere. |
 | `Off while duty cycle is on` | Detection is enabled but suppressed, because the device is in duty-cycle mode. |
@@ -111,7 +111,7 @@ All of these are in the app's Intruder Detection card (and in Device Settings).
 | LIS3DH configured for **z-axis double-tap**, threshold 30, ±2 g, 400 Hz, HPF on | `lib/ElocHardware/src/config.cpp` (`lis3dh_click_config`) |
 | INT1 → `GPIO12` → ISR → `gpio_evt_queue` → `wakeup_task` (the same task that handles knock-to-wake-Bluetooth) | `lib/Commands/src/BluetoothServer.cpp` |
 | Knock counting and the alarm latch | `ElocSystem::notifyStatusRefresh()` |
-| Siren + 5-minute auto-off | `ElocSystem::updateIntruderSiren()` |
+| Siren + auto-off | `ElocSystem::updateIntruderSiren()` |
 | Moving/parked state | `ElocSystem::updateMotionState()` / `isDeviceMoving()` |
 | Alarm uplinks and cadence | `ElocLora::ElocLoraLoop()` / `sendIntruderAlarmMessage()` |
 | GPS power while alarming | `manageGpsWhileAwake()` in `src/main.cpp` |
@@ -147,7 +147,8 @@ for 1 s afterwards, `C_BUZZER_KNOCK_GUARD_MS`) are discarded.
 ## Siren (V1.69)
 
 A rising sweep from 600 Hz to 1800 Hz over `C_SIREN_SWEEP_MS` (1000 ms), then `C_SIREN_GAP_MS` (200 ms)
-of silence, repeating, for `C_INTRUDER_SIREN_DURATION_MS` (5 min) from the trigger. It is driven by
+of silence, repeating, for `C_INTRUDER_SIREN_DURATION_MS` (30 s in V1.71; 5 min in V1.69/V1.70) from
+the trigger. It is driven by
 re-issuing `EasyBuzzer.beep(freq)` on every status cycle, so the generic `EasyBuzzer.update()` is
 suppressed while the siren owns the buzzer.
 
@@ -191,7 +192,7 @@ An intruder uplink also un-hides a device that was hidden from the map list.
 | `enabled` | bool | `intruderCfg.enable` as configured. |
 | `armed` | bool | Effective state — `false` in duty-cycle mode even when `enabled` is `true`. |
 | `alarmActive` | bool | An alarm is currently latched. |
-| `sirenActive` | bool | The buzzer is still sounding (first 5 minutes only). |
+| `sirenActive` | bool | The buzzer is still sounding (the first 30 seconds only). |
 | `alarmAge[s]` | int | Seconds since the alarm triggered; `0` when there is no alarm. |
 | `alarmInterval[s]` | int | Configured moving cadence. |
 | `idleInterval[s]` | int | Configured parked cadence (V1.70). Absent on older firmware, which is also how the app knows whether to trust `moving`. |
@@ -199,13 +200,14 @@ An intruder uplink also un-hides a device that was hidden from the map list.
 
 ## Version history
 
-> V1.69 and V1.70 live on the `EDsteve/Patrol` branch and have not been published as a release yet.
+> V1.69 to V1.71 live on the `EDsteve/Patrol` branch and have not been published as a release yet.
 
 | Version | Change |
 |---|---|
 | **V1.43** | Intruder alarm over LoRa (`msgType 2`) with GPS position, repeated every `alarmIntervalS`. GPS held powered and duty-cycle sleep blocked while an alarm is active. |
-| **V1.69** | Swept siren replacing the single 494 Hz beep, with a 5-minute auto-off (the alarm itself continues). `intruder` section added to `getStatus`. |
+| **V1.69** | Swept siren replacing the single 494 Hz beep, with an auto-off (the alarm itself continues). `intruder` section added to `getStatus`. |
 | **V1.70** | Motion gating: the GPS is powered down and reporting backs off to `idleIntervalS` once the device has been still for 5 minutes, resuming on movement. `moving` flag added to the payload (flags bit1), `getStatus` and Firestore. |
+| **V1.71** | Siren shortened from 5 minutes to **30 seconds**. |
 
 ## Known limitations
 
