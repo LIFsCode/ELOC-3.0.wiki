@@ -25,25 +25,44 @@ Nothing else is needed. The defaults are sensible; the settings below are for tu
 
 ## What sets it off
 
-**Seven or more taps on the case in quick succession** (each within 2 seconds of the last). That is
-what someone taking the device down feels like — knocking, unclipping, dropping it in a bag.
+**Two things, in order — and both are needed.**
+
+1. **Six or more taps on the case in quick succession** (each within 2 seconds of the last). That is
+   what someone taking the device down feels like — knocking, unclipping, dropping it in a bag.
+2. **The device is then actually moved**, within about 20 seconds.
 
 A **normal double-tap to wake Bluetooth does not set off the alarm.** You need a run of rapid taps, so
 you can keep using the knock-to-connect gesture as usual.
+
+> **Knocking alone is not enough (firmware 1.73 and newer).** Rapid taps put the device into a quiet
+> **waiting** state — no siren, no GPS, no radio. It watches its accelerometer for about 20 seconds. If
+> nothing picks it up or carries it, it goes back to normal having done nothing at all. This is what
+> stops a branch in the wind, an animal rubbing against the case, or a vehicle going past on a rough
+> track from raising a false alarm and flattening the battery.
+>
+> The only outward sign of the waiting state is in the app, which shows *Knocks seen · waiting for
+> movement*. That is deliberate — a device that beeped at every knock would announce itself.
+>
+> Before 1.73 the knocks alone were the alarm, and it took seven of them rather than six.
 
 ## What happens then
 
 | | |
 |---|---|
-| **Immediately** | The buzzer starts a rising **siren** — a tone sweeping up over a second, a short silence, over and over. A LoRa alarm message with the device's GPS position goes out straight away. |
+| **The moment movement is confirmed** | The buzzer starts a rising **siren** — a tone sweeping up over a second, a short silence, over and over. A LoRa alarm message goes out **straight away**, without waiting for a GPS fix: it reports *moving, position not yet available*, and the position follows on the next message once the GPS has one. |
 | **For 30 seconds** | The siren keeps sounding. It is meant to startle whoever picked the device up and to help anyone nearby find it. |
 | **After 30 seconds** | **The siren stops. The alarm does not.** A device being carried off should not keep beeping — that flattens the battery and tells the thief exactly where it is. It keeps reporting silently. |
-| **While it is moving** | A position message every **10 minutes** (default), with the GPS running so each position is fresh. |
-| **Once it has been still for 5 minutes** | The GPS is powered **off** and the device reports every **hour** instead, repeating its last known position. It never goes silent — a device that stops transmitting could equally have been destroyed, and you would not be able to tell the difference. |
-| **When it is moved again** | GPS back on, back to the 10-minute cadence, within a couple of minutes. |
+| **While it is moving** | A position message every **60 seconds** (default), with the GPS running so each position is fresh. |
+| **Once it has been still for 45 seconds** | The GPS is powered **off** and the position messages **stop**. There is nothing to track — the position is not changing — and the GPS is the biggest drain on the board. |
+| **While it is stopped** | The ordinary status message switches from every 12 hours to **every hour**, so you can still see that the device is alive, what its battery is doing, and where it last was. This replaces the old parked position messages, and it costs no GPS. |
+| **When it is moved again** | GPS back on and a position message **immediately** — not at the next 60-second boundary. |
 
-The alarm **stays on until you clear it**. It does not time out. To clear it, connect with the app and
-switch Intruder Detection off (switch it back on afterwards to re-arm), or reboot the device.
+The alarm **stays on when the device is put down**. That is deliberate: if someone picks it up again,
+tracking resumes at once without needing another six knocks.
+
+To clear it: connect with the app and switch Intruder Detection off (switch it back on afterwards to
+re-arm), or leave it — a confirmed alarm that has not moved at all for **24 hours** clears itself. That
+timeout is configurable, and can be set to *Never*.
 
 ## What you see in ELOC management
 
@@ -86,14 +105,21 @@ All of these are in the app's Intruder Detection card (and in Device Settings).
 | **Enabled** | off | Arms the detection. |
 | **Threshold** | 5 | How many rapid taps are needed. Lower = more sensitive (and more false alarms from branches, animals, heavy rain on a loose mount). |
 | **Detection Window** | 2000 ms | How close together the taps must be to count as a run. |
-| **Alarm Interval** | 10 min | How often the device reports its position **while it is moving**. Shorter tracks more closely but costs battery and LoRa airtime. Minimum 60 s. |
-| **Idle Interval** | 1 h | How often it reports **once it has been sitting still**. Set this to the alarm interval or lower to switch the power saving off and always report at the fast rate. |
+| **Alarm Interval** | 60 s | How often the device reports its position **while it is moving**. Shorter tracks more closely but costs battery and LoRa airtime. Minimum 60 s. |
+| **Movement confirmation window** | 20 s | How long the device waits, after the knocks, to see whether it is really being moved. Longer catches a slow thief; shorter closes the waiting state sooner. |
+| **Stopped after** | 45 s | How long it must be still before it counts as put down — at which point the GPS goes off and position messages stop. Too short and a pause to open a gate looks like being set down. |
+| **Alarm clears after** | 24 h | Hours with no movement at all before a latched alarm gives up and clears itself. Set to **Never** to keep it on until you switch detection off. |
+| **Idle Interval** | *(deprecated)* | No longer used. A stopped device sends no position messages at all now; the hourly status message covers it instead. Older app builds still show the setting; changing it does nothing. |
 
 ## Things worth knowing
 
 - **The buzzer shakes the accelerometer.** They share a board. The firmware deliberately ignores taps
   while the buzzer is sounding and for a second afterwards, otherwise the siren would keep re-triggering
-  itself and every Bluetooth connect beep would look like knocking.
+  itself and every Bluetooth connect beep would look like knocking. It is also why the siren only starts
+  once movement is *confirmed*: a siren during the waiting state would drown out the very movement the
+  device is waiting to feel.
+- **The knocks themselves are movement.** For the same reason, the device ignores its accelerometer for
+  about 2 seconds after a knock burst — otherwise the knocking would confirm itself.
 - **Battery.** During an alarm the GPS is the dominant drain, not the radio — which is why a parked
   device powers it down. A device that is genuinely being carried around all day will use noticeably
   more battery than one sitting on a tree.
@@ -110,15 +136,41 @@ All of these are in the app's Intruder Detection card (and in Device Settings).
 |---|---|
 | LIS3DH configured for **z-axis double-tap**, threshold 30, ±2 g, 400 Hz, HPF on | `lib/ElocHardware/src/config.cpp` (`lis3dh_click_config`) |
 | INT1 → `GPIO12` → ISR → `gpio_evt_queue` → `wakeup_task` (the same task that handles knock-to-wake-Bluetooth) | `lib/Commands/src/BluetoothServer.cpp` |
-| Knock counting and the alarm latch | `ElocSystem::notifyStatusRefresh()` |
+| Knock counting, candidate promotion | `ElocSystem::notifyStatusRefresh()` |
+| Candidate -> confirmed -> cleared | `ElocSystem::updateIntruderState()` (V1.73) |
 | Siren + auto-off | `ElocSystem::updateIntruderSiren()` |
 | Moving/parked state | `ElocSystem::updateMotionState()` / `isDeviceMoving()` |
 | Alarm uplinks and cadence | `ElocLora::ElocLoraLoop()` / `sendIntruderAlarmMessage()` |
 | GPS power while alarming | `manageGpsWhileAwake()` in `src/main.cpp` |
 
 **Counting rule:** each knock arriving within `windowsMs` of the previous one increments a counter; a
-longer gap resets it. The alarm latches when the counter **exceeds** `threshold`. The first tap only
-starts the sequence, so with the default threshold of 5 it takes 7 taps.
+longer gap restarts the run at 1. A **candidate** opens when the counter **exceeds** `threshold`, so
+the default threshold of 5 means **six** taps.
+
+> Before V1.73 the run started at 0 rather than 1 — the first tap only initialised the timestamp and
+> was not counted — so the same default actually needed **seven** taps. Devices upgrading to 1.73
+> become one knock more sensitive.
+
+**Candidate vs confirmed (V1.73).** A knock burst is not an alarm. It opens a `CANDIDATE`, and
+`updateIntruderState()` promotes it to `CONFIRMED` only if `isDeviceMoving()` becomes true within
+`confirmWindowS`; otherwise the candidate expires back to `IDLE`. `isIntruderDetected()` returns true
+only for `CONFIRMED`, which is what keeps every existing consumer — the GPS power gate in
+`manageGpsWhileAwake()`, the alarm uplinks, the siren, `getStatus` — meaning what it always meant.
+
+Three couplings make this less obvious than it looks, and all three are load-bearing:
+
+* `updateMotionState()` used to run **only while an alarm was already active** and zeroed
+  `mLastMotionMs` otherwise, so there was no motion state before an alarm at all. It now runs for
+  `CANDIDATE` too.
+* Its optimistic seed had to go. The pre-1.73 code assumed "just knocked, therefore being handled" so
+  the first sample would not park the device — under the candidate model that would confirm *every*
+  candidate instantly, including one sitting on a table.
+* The siren must fire on `CONFIRMED` only. It shakes the LIS3DH, and the buzzer guard blinds the
+  accelerometer while it sounds, so a siren on the candidate would suppress the very reading the
+  candidate is waiting for, for its full 30 s.
+
+`settleMs` (2 s) exists for the same reason at the other end: the knock burst rings the board, and
+sampling through it would read the knocking as movement.
 
 **Gating:** detection is treated as disabled whenever `dutyCycle.enable` is set, and an already-active
 alarm is cleared in that case. An EXT1 knock-wake from deep sleep was implemented and **reverted** — the
@@ -166,9 +218,21 @@ suppressed while the siren owns the buzzer.
 | 18 | battery SoC, percent |
 | 19–20 | uint16 fix age in seconds (`0xFFFF` = no fix) |
 
-Cadence: sent immediately on trigger, then every `alarmIntervalS` while moving or `idleIntervalS` while
-parked (`idleIntervalS` is only used when it is greater than `alarmIntervalS`). Both are clamped to a
-60 s minimum; a failed uplink is retried after 60 s.
+Cadence (V1.73): sent immediately when movement is **confirmed**, then every `alarmIntervalS` **while
+the device is moving**, clamped to a 60 s minimum. A failed uplink is retried after 60 s.
+
+* **Stopped devices send nothing on this path.** There is no parked cadence any more — the position is
+  not changing and the GPS is the largest draw on the board. `idleIntervalS` is deprecated.
+* **Movement resuming sends immediately**, rather than honouring a deadline set before the device was
+  put down (`mIntruderWasMoving` edge detection in `ElocLoraLoop()`).
+* **The first uplink never waits for a GPS fix.** Flags bit0 already distinguishes "has fix" from
+  "moving", so "moving, location unavailable" needed no payload change; the position follows on the
+  next uplink once one lands.
+* **What keeps a stopped device from looking dead** is the heartbeat, not this path: while an alarm is
+  latched the `msgType 0` status uplink switches from `lorawan.upLinkIntervalS` (12 h default since
+  V1.73) to `lorawan.alarmUpLinkIntervalS` (1 h). It carries battery and recording state, and needs no
+  GPS. The two schedules are independent by construction — `mNextIntruderUplinkS` versus
+  `rtc_duty_cycle.lastStatusLoraTimeS` — so an alarm uplink can never postpone a heartbeat.
 
 > ⚠️ **The TTN console payload formatter must be updated by hand** from
 > `payload-formatters/radiolib-uplink-formatters.js` (`case 2`). Without it, msgType 2 arrives
@@ -191,12 +255,16 @@ An intruder uplink also un-hides a device that was hidden from the map list.
 |---|---|---|
 | `enabled` | bool | `intruderCfg.enable` as configured. |
 | `armed` | bool | Effective state — `false` in duty-cycle mode even when `enabled` is `true`. |
-| `alarmActive` | bool | An alarm is currently latched. |
+| `alarmActive` | bool | A **confirmed** alarm is latched (knocks *and* movement). |
+| `candidate` | bool | A knock burst is waiting to see whether the device moves (V1.73). Nothing transmits and the GPS stays off in this state; it is reported so a field tech can tell "it saw my knocks" from "it ignored them". |
 | `sirenActive` | bool | The buzzer is still sounding (the first 30 seconds only). |
 | `alarmAge[s]` | int | Seconds since the alarm triggered; `0` when there is no alarm. |
 | `alarmInterval[s]` | int | Configured moving cadence. |
-| `idleInterval[s]` | int | Configured parked cadence (V1.70). Absent on older firmware, which is also how the app knows whether to trust `moving`. |
-| `moving` | bool | Current motion state (V1.70). Only meaningful while `alarmActive` is true. |
+| `confirmWindow[s]` | int | Movement-confirmation window (V1.73). Absent on older firmware, which is how the app knows whether the candidate model exists. |
+| `quiet[s]` | int | Stillness before the device counts as stopped (V1.73). |
+| `alarmTimeout[h]` | int | Auto-clear after this many hours of no movement; `0` = never (V1.73). |
+| `idleInterval[s]` | int | Deprecated in V1.73 — still reported so older app builds keep working, and it is how the app knows whether to trust `moving`. |
+| `moving` | bool | Current motion state (V1.70). Alarm uplinks go out only while this is true. |
 
 ## Version history
 
@@ -208,6 +276,7 @@ An intruder uplink also un-hides a device that was hidden from the map list.
 | **V1.69** | Swept siren replacing the single 494 Hz beep, with an auto-off (the alarm itself continues). `intruder` section added to `getStatus`. |
 | **V1.70** | Motion gating: the GPS is powered down and reporting backs off to `idleIntervalS` once the device has been still for 5 minutes, resuming on movement. `moving` flag added to the payload (flags bit1), `getStatus` and Firestore. |
 | **V1.71** | Siren shortened from 5 minutes to **30 seconds**. |
+| **V1.73** | **Knocks alone no longer alarm.** A knock burst opens a candidate; the accelerometer must see real movement within `confirmWindowS` to confirm it, otherwise it expires having powered nothing on and sent nothing. Knock counter off-by-one fixed (threshold 5 now means six taps, was seven). Alarm uplinks only while moving, immediately on movement resuming, and never waiting for a GPS fix. Stopped devices go quiet on the alarm path; the heartbeat accelerates to `lorawan.alarmUpLinkIntervalS` (1 h) instead, and the normal heartbeat default drops 24 h to 12 h. New `settleMs` / `confirmWindowS` / `quietS` / `alarmTimeoutH`; `idleIntervalS` deprecated. |
 
 ## Known limitations
 

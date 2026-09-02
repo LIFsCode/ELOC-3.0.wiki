@@ -51,10 +51,20 @@ The device configuration can be read via the `getConfig` Bluetooth command and s
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `enable` | bool | `false` | Enable intruder detection via the LIS3DH accelerometer. |
-| `threshold` | int | `5` | Number of accelerometer events required within the detection window to trigger an intruder alert. `0` = disabled. |
-| `windowsMs` | int | `2000` | Detection window in milliseconds. Events are counted within this sliding window. |
-| `alarmIntervalS` | int | `600` | Seconds between LoRa alarm uplinks (each carrying the device's GPS position) while an alarm is active **and the device is moving**. Clamped to a 60 s minimum. Since V1.43. |
-| `idleIntervalS` | int | `3600` | Seconds between alarm uplinks once the device has been **still for 5 minutes** — at which point the GPS is powered down and the last known position is repeated. Only used when greater than `alarmIntervalS`; set it equal or lower to switch the power saving off. Since V1.70. |
+| `threshold` | int | `5` | Knocks required within the detection window to open a **candidate**. The comparison is "more than", so `5` means **six** knocks. `0` = disabled. (Before V1.73 the first knock was not counted, so the same value needed seven.) |
+| `windowsMs` | int | `2000` | Detection window in milliseconds. Knocks are counted within this sliding window. |
+| `settleMs` | int | `2000` | After a knock burst, ignore the accelerometer this long. The knocks themselves shake the board, and sampling through them would confirm every candidate on the strength of the knocking. Range 500–30000. Since V1.73. |
+| `confirmWindowS` | int | `20` | How long a candidate waits for real movement before expiring back to idle. This is what makes knocks alone harmless. Clamped to at least `settleMs` + 2 s. Since V1.73. |
+| `alarmIntervalS` | int | `60` | Seconds between LoRa alarm uplinks (each carrying the position) **while the device is moving**. A stopped device sends none at all. Clamped to a 60 s minimum. |
+| `quietS` | int | `45` | Stillness before a moving device counts as stopped — at which point the GPS is powered down and the alarm uplinks stop. Range 10–3600. Since V1.73. |
+| `alarmTimeoutH` | int | `24` | Hours with no movement at all before a latched alarm clears itself. `0` = never. Since V1.73. |
+| `idleIntervalS` | int | `3600` | **Deprecated in V1.73** — a stopped device now transmits nothing on the alarm path, so there is no idle cadence left to configure. Still parsed and reported so older app builds keep working; the value is ignored. |
+
+Knocks alone are **not** an alarm since V1.73: a knock burst opens a candidate, and the device has to
+actually move within `confirmWindowS` before anything sounds, powers up or transmits.
+
+While a confirmed alarm is latched the heartbeat accelerates — see `lorawan.alarmUpLinkIntervalS`
+below. That is what keeps a stopped device from looking dead now that its alarm uplinks are suppressed.
 
 Detection is a **24/7-only** feature: it is disabled automatically whenever `dutyCycle.enable` is set.
 See [[Intruder Detection]] for what the alarm does, what rangers see, and the LoRa payload.
@@ -77,7 +87,8 @@ See [[Intruder Detection]] for what the alarm does, what rangers see, and the Lo
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `loraEnable` | bool | `true` | Enable LoRaWAN communication (SX1262 radio). |
-| `upLinkIntervalS` | int | `86400` | Interval between periodic status uplink messages in seconds (default 24 hours). |
+| `upLinkIntervalS` | int | `43200` | Interval between periodic status ("heartbeat") uplinks, in seconds. **Default lowered from 86400 to 43200 (12 h) in V1.73**, so a device gives two life signs a day. |
+| `alarmUpLinkIntervalS` | int | `3600` | Heartbeat interval while a **confirmed intruder alarm** is latched (1 h). A stolen device that has been put down sends no alarm uplinks at all — they only go out while it is moving — so this accelerated heartbeat is the only thing reporting that it is still alive, what its battery is doing and where it last was. It costs no GPS: the status message carries battery and recording state, not a position. Ignored if `0` or larger than `upLinkIntervalS`. Since V1.73. |
 | `loraRegion` | string | `"AS923_2"` | LoRaWAN frequency plan region (e.g., `"EU868"`, `"US915"`, `"AS923_2"`). |
 | `eventCooldownS` | int | `900` | Minimum seconds between event LoRa messages (default 15 min). `0` = legacy mode (send on every detection). |
 | `eventEndTimeoutS` | int | `300` | Seconds without a detection before an active event is considered ended (default 5 min). |
@@ -153,7 +164,8 @@ Required"** popup after changing one of them, offering to reboot the device via 
 
 **Apply live (no restart needed):** `secondsPerFile`, `cpuMaxFrequencyMHZ` / `cpuMinFrequencyMHZ` /
 `cpuEnableLightSleep`, `logConfig.*`, `bluetoothEnableOnTapping` / `bluetoothEnableDuringRecord` /
-`bluetoothOffTimeoutSeconds`, `intruderCfg.*`, `battery.noBatteryMode`, `lorawan.upLinkIntervalS`,
+`bluetoothOffTimeoutSeconds`, `intruderCfg.*`, `battery.noBatteryMode`, `lorawan.upLinkIntervalS` /
+`lorawan.alarmUpLinkIntervalS`,
 `inference.*`, `dutyCycle.*`, `surveyCfg.*`. Disabling `lorawan.loraEnable` also applies live.
 
 **Requires a restart:** all `mic.*` fields (`MicSampleRate`, `MicUseAPLL`, `MicChannel`,
