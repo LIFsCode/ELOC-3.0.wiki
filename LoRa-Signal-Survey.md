@@ -24,8 +24,13 @@ Use it to answer three questions:
   points cannot appear on a map.
 * Use it on **your own gateways.** A survey transmits far more often than normal operation.
 
-While a survey runs the device **suspends recording, AI detection and the intruder alarm**, and does
-not deep-sleep. It is a handheld tool, not something to leave in the forest.
+While a survey runs the device **suspends the intruder alarm** — it is being carried and knocked about
+all day, and the buzzer belongs to the survey readout — and **will not duty-cycle sleep**, because
+sleeping would end the session and the next wake would start a fresh one with a new file.
+
+**Recording and AI detection keep running.** They do the survey no harm, but they cost battery and fill
+the SD card with audio of you walking, so **switch the record mode off before you start a survey**
+unless you actually want that audio. It is a handheld tool, not something to leave in the forest.
 
 ---
 
@@ -203,8 +208,8 @@ a survey has used.
 * **"No answer" is genuinely ambiguous.** It means the gateway did not hear you *or* you did not hear
   the gateway. The transmission is the weaker direction in practice, so it almost always means out of
   range — but it is not proof.
-* **Battery** — GPS runs continuously during a survey, which is the largest single draw. Expect a
-  comfortable field day, not a week.
+* **Battery** — GPS runs continuously during a survey, which is the largest single draw, and recording
+  and AI detection keep running unless you turn them off. Expect a comfortable field day, not a week.
 * **The intruder alarm is off** while surveying. Turn it back on before redeploying the device.
 
 ---
