@@ -153,7 +153,37 @@ The KML and GPX are written when the session **stops**, so stop the survey befor
 If a session ended badly — flat battery, device switched off — the CSV is still complete and the
 other two files can be regenerated with `setSurveyExport#file=/sdcard/survey/<name>.csv`.
 
-Times in the files are the device's local time, matching the recording filenames.
+#### Times in the CSV
+
+From **firmware 1.78** the first column is `utc` and holds UTC in ISO-8601 form
+(`2026-09-11T17:42:04Z`), not device local time.
+
+This is deliberate. Local time is a rendering, and its offset can change *during* a session: the
+GPS works a timezone out from your longitude — which cannot know about daylight saving, so it is an
+hour out for half the year across most of Europe — while the app pushes its own offset whenever it
+connects. A survey that crosses one of those changes used to get a time column whose meaning
+shifted partway down the file, with nothing to indicate it. UTC never moves.
+
+It also means the CSV can be lined up with the server records by time, because TTN timestamps its
+uplinks in the same UTC. Before, the two could only be matched by frame counter.
+
+The **coverage map converts UTC to your own timezone** when it shows a point, so you do not need to
+do the arithmetic. Files from firmware 1.77 and earlier have a `time` column in unstated local time;
+the map shows those exactly as written rather than shifting them a second time.
+
+The last column, `clock`, says what had set the device clock when the row was written:
+
+| `clock` | Meaning |
+|---|---|
+| `gps` | Set from GPS. Accurate. |
+| `app` | Set by the phone over Bluetooth. Accurate — the app sends an absolute time, so the timezone it also sends does not affect this. |
+| `build` | **Nothing had set the clock yet.** The timestamp is the firmware build date and is wrong. Expect this on the first rows of a session started before the GPS has a fix. |
+
+Rows marked `build` still carry valid signal readings, frame counters and positions — it is only
+their timestamp that means nothing.
+
+The session **filename** is still local time, and is stamped when the survey starts — which is often
+before the first GPS fix. Trust the `utc` column inside the file over the name on it.
 
 ### On the ELOC dashboard
 
