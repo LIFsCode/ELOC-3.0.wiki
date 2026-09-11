@@ -53,6 +53,7 @@ The device configuration can be read via the `getConfig` Bluetooth command and s
 | `enable` | bool | `false` | Enable intruder detection via the LIS3DH accelerometer. |
 | `threshold` | int | `5` | Knocks required within the detection window to open a **candidate**. The comparison is "more than", so `5` means **six** knocks. `0` = disabled. (Before V1.73 the first knock was not counted, so the same value needed seven.) |
 | `windowsMs` | int | `2000` | Detection window in milliseconds. Knocks are counted within this sliding window. |
+| `armDelayS` | int | `300` | Grace period after a recording/detection mode is started — and after boot — during which knocks are **ignored entirely**, so a ranger mounting the device and fiddling with the strap cannot set it off. `0` = arm immediately. Since V1.74. |
 | `settleMs` | int | `2000` | After a knock burst, ignore the accelerometer this long. The knocks themselves shake the board, and sampling through them would confirm every candidate on the strength of the knocking. Range 500–30000. Since V1.73. |
 | `confirmWindowS` | int | `20` | How long a candidate waits for real movement before expiring back to idle. This is what makes knocks alone harmless. Clamped to at least `settleMs` + 2 s. Since V1.73. |
 | `alarmIntervalS` | int | `60` | Seconds between LoRa alarm uplinks (each carrying the position) **while the device is moving**. A stopped device sends none at all. Clamped to a 60 s minimum. |
@@ -60,8 +61,13 @@ The device configuration can be read via the `getConfig` Bluetooth command and s
 | `alarmTimeoutH` | int | `24` | Hours with no movement at all before a latched alarm clears itself. `0` = never. Since V1.73. |
 | `idleIntervalS` | int | `3600` | **Deprecated in V1.73** — a stopped device now transmits nothing on the alarm path, so there is no idle cadence left to configure. Still parsed and reported so older app builds keep working; the value is ignored. |
 
-Knocks alone are **not** an alarm since V1.73: a knock burst opens a candidate, and the device has to
-actually move within `confirmWindowS` before anything sounds, powers up or transmits.
+Knocks alone are **not** the full alarm since V1.73: a knock burst opens a candidate, and the device
+has to actually move before GPS tracking and the stream of position messages start. Since V1.74 a
+candidate does siren for 30 s and send **one** message, so interference is reported even when nothing
+is stolen — and because the siren blinds the accelerometer, the movement-listening window does not
+begin until it is over.
+
+Knock detection is also suppressed entirely while a [[LoRa Signal Survey]] is running.
 
 While a confirmed alarm is latched the heartbeat accelerates — see `lorawan.alarmUpLinkIntervalS`
 below. That is what keeps a stopped device from looking dead now that its alarm uplinks are suppressed.
