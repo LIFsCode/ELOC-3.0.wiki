@@ -42,7 +42,13 @@ Add picture of files here
 ### Log Files
 - **Enable Logs**: In `Settings -> Advanced Settings -> [Option]`.
 - **Storage**: A folder named `log` is created at the root of the SD card.
-- **Structure**: Log files are stored in this folder, split into multiple files.
+- **Structure**: Log files are stored in this folder, split into multiple files. `eloc.log` is the current one. When it reaches `logConfig.maxFileSize` it becomes `eloc.log1`, older files move up one number, and the oldest is deleted once there are `logConfig.maxFiles` of them.
+- **File dates**: The ELOC has no battery-backed clock. After a power-on it counts from the firmware build date until the GPS gets a fix or the app connects, so a log file can carry that date:
+  - From V1.80, a log file created during that time gets its created date corrected once the clock is set. Its modified date follows by itself.
+  - If the clock never gets set, for example the device is switched off again before it has a GPS fix, the file keeps the build date. The first log line of that boot then says `clock not set yet`.
+  - In a country with daylight saving, a Windows PC shows files with a summer date one hour later in winter, and winter dates one hour earlier in summer. FAT and exFAT store no time zone, so this is only how Windows displays them.
+- **`eloc.log.damaged1`** (from V1.80): if `eloc.log` can no longer be written because the filesystem on the card is damaged, the ELOC moves it to this name and starts a new `eloc.log`. Windows may report the old file as corrupted. Run a disk check on the card when you can (`chkdsk D: /f` on Windows, with the card's drive letter), then delete the file.
+- **Firmware before V1.80, exFAT cards**: going into deep sleep could damage `eloc.log`, and logging then stopped without any message while recording carried on. If the newest log is older than your newest recordings and Windows calls `eloc.log` corrupted, this is what happened. Update the firmware, run the disk check above, and delete or rename the file.
 
 ![Screenshot 2023-12-19 114446](https://github.com/LIFsCode/ELOC-3.0/assets/25384076/bd1f5f20-aafd-4e5e-b319-aa1295e1b2d7)
 
