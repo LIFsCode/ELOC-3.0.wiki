@@ -43,7 +43,7 @@ Add picture of files here
 - **Enable Logs**: In `Settings -> Advanced Settings -> [Option]`.
 - **Storage**: A folder named `log` is created at the root of the SD card.
 - **Structure**: Log files are stored in this folder, split into multiple files. `eloc.log` is the current one. When it reaches `logConfig.maxFileSize` it becomes `eloc.log1`, older files move up one number, and the oldest is deleted once there are `logConfig.maxFiles` of them.
-- **File dates**: The ELOC has no battery-backed clock. After a power-on it counts from the firmware build date until the GPS gets a fix or the app connects, so a log file can carry that date:
+- **File dates**: The ELOC has no battery-backed clock. After a power-on or a restart (not after waking from deep sleep) it counts from the firmware build date until the GPS gets a fix or the app connects, so a log file can carry that date:
   - From V1.80, a log file created during that time gets its created date corrected once the clock is set. Its modified date follows by itself.
   - If the clock never gets set, for example the device is switched off again before it has a GPS fix, the file keeps the build date. The first log line of that boot then says `clock not set yet`.
   - In a country with daylight saving, a Windows PC shows files with a summer date one hour later in winter, and winter dates one hour earlier in summer. FAT and exFAT store no time zone, so this is only how Windows displays them.
