@@ -86,6 +86,13 @@ card. Cancelling keeps it there too.
 If you pick a file older than V1.47, the app warns that this firmware cannot be updated over Bluetooth.
 Moving that device back to a newer version then needs the SD card.
 
+If the update fails with *SHA-256 mismatch on staged file* every time you try, the file on the ELOC's
+SD card is damaged. The app keeps resuming it instead of sending it again. Delete the folder
+`eloc/update` on the SD card, then start the update again.
+
+The Bluetooth commands and the transfer format behind all this are described on
+[ELOC 3.0 App Interface](ELOC-3.0-App-Interface#firmware-update-over-bluetooth).
+
 # Update from the SD card (manual update)
 
 Works on every firmware version and needs no app, only access to the SD card.

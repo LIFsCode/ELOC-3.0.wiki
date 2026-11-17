@@ -260,8 +260,8 @@ The device status is read via the `getStatus` Bluetooth command. All values are 
 |-------|------|---------|-------------|
 | `firmware` | string | `"ELOC-P_V1.54"` | Firmware version string. |
 | `fwUpdateProto` | int | `1` | Bluetooth firmware-update protocol version. Present since V1.47; the app gates its update UI on this. |
-| `buildVariant` | string | `"ei"` | Build flavour: `"ei"` (Edge Impulse AI included) or `"no-ai"`. The app picks the matching release binary from this. |
-| `otaSlotSize` | int | `3145728` | Size in bytes of the inactive OTA partition (the largest image that can be flashed over BT). |
+| `buildVariant` | string | `"ei"` | Build flavour: `"ei"` for a build with AI detection (Edge Impulse or TFLite Micro) or `"no-ai"`. The app picks the matching release binary from this. |
+| `otaSlotSize` | int | `8257536` | Size in bytes of the inactive OTA partition (the largest image that can be flashed over BT). Both slots are 0x7E0000 bytes. |
 | `Uptime[h]` | float | `0.5` | Hours since last boot/wake. |
 | `totalRecordingTime[h]` | float | `2.345` | Total hours of audio recorded since last reboot (across all sessions). |
 | `time` | string | `"2026-07-21 14:32:05"` | Current device clock as a human-readable **local**-time string (timezone applied). |
