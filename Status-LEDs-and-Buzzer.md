@@ -12,7 +12,9 @@ This is just an idea of how it should work. But things will be changed for sure 
 | Recording and Detecting | Flashes (100ms per second) | Flashes (100ms per second) | Flashes for 30 seconds, reactivatable with knock sensor  |
 | No SD card | flash fife times for 50ms every second | flash fife times for 50ms every second | Flashing at the sam time  |
 | Battery Low * | flash three times for 50ms every 5 seconds | flash three times for 50ms every 5 seconds | Flashing at the sam time  |
-| Firmware uploading/flashing | fast flashing | fast flashing | Both LEDs flash in a fast interval |
+| Firmware installing | Fast flashing (100 ms on, 100 ms off) | Fast flashing (100 ms on, 100 ms off) | While the ELOC installs new firmware from its SD card at start-up. This happens after an SD-card update and after an app update. While the app is still sending the firmware over Bluetooth, the LEDs show *BT connected*. See [[Firmware Update & Initial Flashing with NVS]]. |
+| Firmware update done | ON for 3 seconds | OFF | Then the ELOC restarts with the new firmware |
+| Firmware update refused or failed | Very fast flashing (40 ms), about 2 seconds | Very fast flashing (40 ms), about 2 seconds | Both at the same time. The ELOC then carries on with its old firmware. |
 | Sleep | OFF | OFF | All LEDs OFF |
 
 *NOTE: The ELOC should have a battery threshold where it brings the ELOC to sleep and wakes up again when the battery is full enough. Not implemented yet, but the "Battery Low" is active, when the battery voltage is under that threshold.
