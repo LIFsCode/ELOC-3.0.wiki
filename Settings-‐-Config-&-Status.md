@@ -157,7 +157,7 @@ for the airtime budget.
 | `MicType` | string | `"ns"` | Microphone type identifier. `"ns"` = not set. Used for metadata tagging. |
 | `MicVolume2_pwr` | int | `-4` | Digital gain exponent. Each `+1` = ×2 amplitude (+6 dB), each `-1` = ÷2 amplitude (−6 dB). Defaults: ICS-43434=`-4`, DMM-4026-B-I2S-R=`-3`, SPH0645=`-3`. |
 | `MicSampleRate` | int | `16000` | Audio sample rate in Hz. Supported: 4000–51600. APLL unreliable below 16000. |
-| `MicUseAPLL` | bool | `false` | Clock the microphone from the Audio PLL. With `false` the I2S clock comes from the main PLL, which is exact at 16, 32 and 48 kHz too. **Since V1.82 recording-only mode (`recordOn_detectOff`, LoRa off, ≥16 kHz) uses the Audio PLL whatever this says**, because the power-saving CPU scaling in that mode only works with it; this setting applies to all other modes. Not below 16 kHz (APLL unreliable there). |
+| `MicUseAPLL` | bool | `false` | Clock the microphone from the Audio PLL. With `false` the I2S clock comes from the main PLL, which is exact at 16, 32 and 48 kHz too. **Since V1.84 recording-only mode (`recordOn_detectOff`, LoRa off, ≥16 kHz) uses the Audio PLL whatever this says**, because the power-saving CPU scaling in that mode only works with it; this setting applies to all other modes. Not below 16 kHz (APLL unreliable there). |
 | `MicChannel` | string | `"Right"` | I2S channel selection: `"Left"`, `"Right"`, or `"Stereo"`. Depends on mic wiring (WS pin high/low). |
 
 ---
@@ -191,13 +191,13 @@ recording mode runs.
 | Mode | CPU clock |
 |---|---|
 | Any AI mode (`recordOn_detectOn`, `recordOff_detectOn`, `recordOnEvent`) | fixed 240 MHz |
-| Recording only (`recordOn_detectOff`), LoRa off | scales between 10 and 80 MHz (20 and 80 at ≥30 kHz), since V1.82 |
+| Recording only (`recordOn_detectOff`), LoRa off | scales between 10 and 80 MHz (20 and 80 at ≥30 kHz), since V1.84 |
 | Recording only, LoRa on | `cpu*` fields, scaling off (fixed at `cpuMaxFrequencyMHZ`) |
 | Nothing running | `cpu*` fields (scaling off while LoRa is enabled) |
 
 While Bluetooth is connected the clock does not change; the new one applies when Bluetooth switches
 off. Scaling in recording-only mode lowers the baseline current from about 27 mA to about 16 mA
-(V1.82, measured on one unit). It makes the device's internal timers run a few percent fast: the GPS
+(V1.84, measured on one unit). It makes the device's internal timers run a few percent fast: the GPS
 wait on a duty-cycle wake is then about 28.5 s instead of 30 s, and log timestamps drift a little.
 **Recordings and file names are not affected**: the audio clock and the clock behind the file names
 are separate from the CPU clock (a 60-minute file holds exactly 3600 s of audio).
