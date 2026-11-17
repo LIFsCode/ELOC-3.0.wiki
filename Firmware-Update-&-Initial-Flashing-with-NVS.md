@@ -181,7 +181,7 @@ serial number, hardware version and LoRaWAN keys. It is done once per new device
 | `0x1000` | | | Bootloader |
 | `0x8000` | | | Partition table (`elocPartitions.csv`) |
 | `0x9000` | `0x5000` | `nvs` | Factory data and LoRaWAN keys (from `nvs.bin`), plus the LoRaWAN join counters the ELOC saves while running |
-| `0xE000` | `0x2000` | `otadata` | Which of the two firmware slots boots |
+| `0xE000` | `0x2000` | `otadata` | Which of the two firmware slots boots. `AutoFlasher.py` and PlatformIO's Upload reset it to slot A. |
 | `0x10000` | `0x7E0000` | `partition0` | Firmware slot A |
 | `0x7F0000` | `0x7E0000` | `partition1` | Firmware slot B |
 | `0xFD0000` | `0x30000` | `spiffs` | Stored configuration |
@@ -241,8 +241,8 @@ format: [README-nvs.md](https://github.com/LIFsCode/ELOC-3.0/blob/EDsteve/Patrol
    and builds the `esp32dev-ei` firmware. The build also generates `nvs.bin`.
 5. When it says *Please put ESP32 into download mode!*, do so (GPIO0 low while resetting). You have
    5 seconds. If your adapter's DTR/RTS lines are wired to the board, esptool does this by itself.
-6. Bootloader, partition table, NVS and firmware are written in one esptool run, so download mode is
-   needed only once.
+6. Bootloader, partition table, NVS, OTA data and firmware are written in one esptool run, so download
+   mode is needed only once.
 7. Only after a successful flash, the script adds a line to `keyfile.csv` (serial, device name, devEUI,
    appKey, nwkKey, hw_gen, hw_rev, time) and prints a summary.
 8. Register the device on TTN with the devEUI, appKey and nwkKey from that line: see
@@ -266,16 +266,16 @@ the app. A new device has none, so it starts with the defaults and the name `ELO
 
 ### Re-flashing a device that has been updated before
 
-`AutoFlasher.py` writes the firmware into slot A (`partition0`) but does not reset `otadata`. If the
-device's last update put it on slot B, it keeps booting the **old** firmware from there, although it does
-get the new serial and keys. To fix that, put the ELOC into download mode once more after
-`AutoFlasher.py` and reset the boot selection:
+`AutoFlasher.py` writes the firmware into slot A (`partition0`) and also resets `otadata`, so the ELOC
+boots the new firmware even if an earlier update had left it on slot B.
+
+Copies of the script from before 2026-11-17 do not reset `otadata`. A device flashed with one of those
+keeps booting its **old** firmware from slot B, although it does get the new serial and keys. To fix
+such a device, put it into download mode and reset the boot selection:
 
 ```bash
 python -m esptool --chip esp32 --port COM5 erase_region 0xe000 0x2000
 ```
-
-The ELOC then boots slot A. A brand-new device is not affected.
 
 ## Checking the result
 
