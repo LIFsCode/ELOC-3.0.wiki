@@ -25,9 +25,9 @@ The device configuration can be read via the `getConfig` Bluetooth command and s
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | `secondsPerFile` | int | `6000` | Duration of each WAV recording file in seconds before a new file is started. |
-| `cpuMaxFrequencyMHZ` | int | `80` | Maximum CPU frequency in MHz. Must be ≥80 for SPI/SD card to work. Higher = more power, more processing. |
-| `cpuMinFrequencyMHZ` | int | `10` | Minimum CPU frequency in MHz when idle (used with dynamic frequency scaling). |
-| `cpuEnableLightSleep` | bool | `true` | Enable automatic light sleep during idle periods to save power. Note: I2S driver may prevent actual sleep during recording. |
+| `cpuMaxFrequencyMHZ` | int | `80` | Maximum CPU frequency in MHz. Must be ≥80 for SPI/SD card to work. Higher = more power, more processing. Only used while no recording mode runs, see [how the CPU clock is chosen](#how-the-cpu-clock-is-chosen). |
+| `cpuMinFrequencyMHZ` | int | `80` | Minimum CPU frequency in MHz when idle (used with dynamic frequency scaling). Default `80` since V1.59; older units may still carry `10`. Only used while no recording mode runs, see [how the CPU clock is chosen](#how-the-cpu-clock-is-chosen). |
+| `cpuEnableLightSleep` | bool | `false` | Automatic light sleep during idle periods. **Ignored since V1.59**: it hung the device (watchdog reset, unit back up not recording), so the firmware keeps it off even if a stored config says `true`. |
 | `bluetoothEnableAtStart` | bool | `true` | Start Bluetooth on boot. Set `false` for unattended deployments to save power. |
 | `bluetoothEnableOnTapping` | bool | `true` | Enable Bluetooth when the LIS3DH accelerometer detects a double-tap (field activation). |
 | `bluetoothEnableDuringRecord` | bool | `true` | Keep Bluetooth active while recording. Set `false` to save power during long recordings. |
@@ -157,7 +157,7 @@ for the airtime budget.
 | `MicType` | string | `"ns"` | Microphone type identifier. `"ns"` = not set. Used for metadata tagging. |
 | `MicVolume2_pwr` | int | `-4` | Digital gain exponent. Each `+1` = ×2 amplitude (+6 dB), each `-1` = ÷2 amplitude (−6 dB). Defaults: ICS-43434=`-4`, DMM-4026-B-I2S-R=`-3`, SPH0645=`-3`. |
 | `MicSampleRate` | int | `16000` | Audio sample rate in Hz. Supported: 4000–51600. APLL unreliable below 16000. |
-| `MicUseAPLL` | bool | `true` | Use the Audio PLL for more accurate I2S clock generation. Recommended `true` for ≥16 kHz. |
+| `MicUseAPLL` | bool | `false` | Clock the microphone from the Audio PLL. With `false` the I2S clock comes from the main PLL, which is exact at 16, 32 and 48 kHz too. **Since V1.82 recording-only mode (`recordOn_detectOff`, LoRa off, ≥16 kHz) uses the Audio PLL whatever this says**, because the power-saving CPU scaling in that mode only works with it; this setting applies to all other modes. Not below 16 kHz (APLL unreliable there). |
 | `MicChannel` | string | `"Right"` | I2S channel selection: `"Left"`, `"Right"`, or `"Stereo"`. Depends on mic wiring (WS pin high/low). |
 
 ---
@@ -168,18 +168,39 @@ Most settings changed via `setConfig` take effect immediately. Some are only rea
 require a device restart to take effect. The Android app knows this list and shows a **"Device Restart
 Required"** popup after changing one of them, offering to reboot the device via the [`reboot` command](ELOC-3.0-App-Interface#list-of-available-commands-and-responses).
 
-**Apply live (no restart needed):** `secondsPerFile`, `cpuMaxFrequencyMHZ` / `cpuMinFrequencyMHZ` /
-`cpuEnableLightSleep`, `logConfig.*`, `bluetoothEnableOnTapping` / `bluetoothEnableDuringRecord` /
+**Apply live (no restart needed):** `secondsPerFile`, `logConfig.*`, `bluetoothEnableOnTapping` / `bluetoothEnableDuringRecord` /
 `bluetoothOffTimeoutSeconds`, `intruderCfg.*`, `battery.noBatteryMode`, `lorawan.upLinkIntervalS` /
 `lorawan.alarmUpLinkIntervalS`,
 `inference.*`, `dutyCycle.*`, `surveyCfg.*`. Disabling `lorawan.loraEnable` also applies live.
 
-**Requires a restart:** all `mic.*` fields (`MicSampleRate`, `MicUseAPLL`, `MicChannel`,
+**Requires a restart:** `cpuMaxFrequencyMHZ` / `cpuMinFrequencyMHZ` (switching the CPU clock
+while Bluetooth runs would crash the radio, so a new value is stored and used from the next boot),
+all `mic.*` fields (`MicSampleRate`, `MicUseAPLL`, `MicChannel`,
 `MicVolume2_pwr`), `bluetoothEnableAtStart`, the `battery` averaging fields (`avgSamples`,
 `updateIntervalMs`, `avgIntervalMs`), `lorawan.loraRegion`, and **enabling** `lorawan.loraEnable`.
+`cpuEnableLightSleep` is ignored: automatic light sleep hung the device, so the firmware keeps it off.
 
 > Note: while LoRa is enabled, dynamic frequency scaling and light sleep are forced off regardless of the
 > `cpu*` settings, so those CPU fields have no visible effect until LoRa is disabled.
+
+### How the CPU clock is chosen
+
+The firmware picks the CPU clock from the recording mode; the `cpu*` fields only apply while no
+recording mode runs.
+
+| Mode | CPU clock |
+|---|---|
+| Any AI mode (`recordOn_detectOn`, `recordOff_detectOn`, `recordOnEvent`) | fixed 240 MHz |
+| Recording only (`recordOn_detectOff`), LoRa off | scales between 10 and 80 MHz (20 and 80 at ≥30 kHz), since V1.82 |
+| Recording only, LoRa on | `cpu*` fields, scaling off (fixed at `cpuMaxFrequencyMHZ`) |
+| Nothing running | `cpu*` fields (scaling off while LoRa is enabled) |
+
+While Bluetooth is connected the clock does not change; the new one applies when Bluetooth switches
+off. Scaling in recording-only mode lowers the baseline current from about 27 mA to about 16 mA
+(V1.82, measured on one unit). It makes the device's internal timers run a few percent fast: the GPS
+wait on a duty-cycle wake is then about 28.5 s instead of 30 s, and log timestamps drift a little.
+**Recordings and file names are not affected**: the audio clock and the clock behind the file names
+are separate from the CPU clock (a 60-minute file holds exactly 3600 s of audio).
 
 ---
 
