@@ -32,6 +32,7 @@ This is just an idea of how it should work. But things will be changed for sure 
 | **Battery Low**          | 261 (C4)            | 98 (G2)            |   | play twice, sweep 0.5 sec, triggered by knock sensor    |
 | **Intruder alarm*** | 600 sweeping to 1800 |  |  | Rising sweep over 1 s, then 200 ms of silence, repeated for 30 seconds from the trigger (V1.71; 5 minutes in V1.69/V1.70, a single 494 Hz beep before that). |
 | **Signal survey reading** | 175 / 440 / 587 / 740 / 880 / 1175 | | | Spoken as a **count**: level N = N short beeps of 70 ms, with the pitch rising too. "No answer" is one long 400 ms tone at 175 Hz. One extra short tick at 1568 Hz means two or more gateways heard the transmission. See below. |
+| **Microphone self-test** | 2700 | 4000 | 5400 | After 1.5 s of silence: 0.6 s per tone with 0.6 s pauses, the three tones twice (V1.82+; V1.81 played 1000, 2700 and 4000 Hz). From V1.83 the whole sequence plays a second time when the first run finds something. Sent with `setMicTest`, see [Microphone self-test](ELOC-3.0-App-Interface#microphone-self-test). |
 | Press GPIO0 >5 sec or send "indi" via BT serial         |EFGC DEF GABF AABCDE EFGC DEF GABF AABCDE EFGC DEF GGED GED GED GFEDC | |  |   Play Indiana Jones theme       |
 
 *The accelerometer going crazy means someone is handling the device. The siren is there to startle

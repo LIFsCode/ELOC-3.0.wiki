@@ -52,5 +52,12 @@ Add picture of files here
 
 ![Screenshot 2023-12-19 114446](https://github.com/LIFsCode/ELOC-3.0/assets/25384076/bd1f5f20-aafd-4e5e-b319-aa1295e1b2d7)
 
+### Microphone tests
+- **Folder**: `mictest` at the root of the SD card (V1.81+), written by the [microphone self-test](ELOC-3.0-App-Interface#microphone-self-test) unless it runs with `save=0`.
+- **Example**: `ELOC_00247_20261117_165730.wav` and `ELOC_00247_20261117_165730.json`
+- **Structure**: DeviceName_Date_Time. When a second run confirms a finding, it adds `ELOC_00247_20261117_165730_run2.wav` and `.json`.
+- **WAV**: the raw 24-bit microphone samples before the gain (`MicVolume2_pwr`), so it sounds quieter than a recording.
+- **JSON**: the `getMicTest` result plus an `analysis` section (test parameters, the time of every buzzer switch, the run number), so the WAV can be analysed again on a PC.
+
 # Load Configs from SD card
 The ELOC will check at boot for the file eloctest.txt and will boot with the settings found in eloctest.txt. You can use the content from elocConfig.json and copy it into the eloctest.txt
