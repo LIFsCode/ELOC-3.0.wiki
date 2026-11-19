@@ -282,7 +282,10 @@ silent, and without a test that is only found once the SD card comes back. The b
 the microphone, so every ELOC has a sound source at a fixed distance from its own mic. The test plays
 tones on it and measures how far each tone stands above the background.
 
-The app has no screen for it yet. Send the commands from Device Settings → Advanced → Command line.
+**In the app (version 5.48 or newer):** on the device screen, tap **Microphone Test**, then **Start microphone
+check**. The app shows the progress and the result, and the Microphone Test card then shows the last result
+for that device (for example "Microphone OK · checked 3 days ago"). Older app versions have no screen
+for it: send the commands from Device Settings → Advanced → Command line.
 
 > **Test in a quiet place, and don't touch the device while it beeps.** Wind, rain, insects, an engine
 > or people talking next to the device spoil the test. A loud place never makes a healthy microphone
