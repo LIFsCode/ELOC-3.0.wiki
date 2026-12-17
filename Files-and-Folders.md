@@ -51,6 +51,11 @@ Add picture of files here
 - **Enable Logs**: In `Settings -> Advanced Settings -> [Option]`.
 - **Storage**: A folder named `log` is created at the root of the SD card.
 - **Structure**: Log files are stored in this folder, split into multiple files. `eloc.log` is the current one. When it reaches `logConfig.maxFileSize` it becomes `eloc.log1`, older files move up one number, and the oldest is deleted once there are `logConfig.maxFiles` of them.
+- **AI detection in the log** (from V1.88): the log no longer has lines for every analysis window (timings and the score of every label). Instead one line sums them up every 10 minutes while detection runs, when it stops, and before each duty-cycle sleep:
+  ```
+  AI summary: 30 s, windows=27, hits=1, max chainsaw=0.97
+  ```
+  That is the time covered, the windows analysed, the windows above the detection threshold, and the highest score of each target label (one `max` per label). Every detection above the threshold still gets its own `Detection above threshold` line. With the per-window lines gone, the log reaches back over a whole deployment; on older firmware a unit detecting around the clock kept only the last few days.
 - **File dates**: The ELOC has no battery-backed clock. After a power-on or a restart (not after waking from deep sleep) it counts from the firmware build date until the GPS gets a fix or the app connects, so a log file can carry that date:
   - From V1.86, a log file created during that time gets its created date corrected once the clock is set. Its modified date follows by itself.
   - If the clock never gets set, for example the device is switched off again before it has a GPS fix, the file keeps the build date. The first log line of that boot then says `clock not set yet`.
