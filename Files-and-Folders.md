@@ -28,9 +28,17 @@ Files from each session are stored in the folder corresponding to the SessionID.
   - **Special Case**: If the FileHeader is "not_set," the filename becomes `SessionID_Timestamp.wav`.
 
 ### List of Detected Events
-If detecting is enabled, a list of all detected events with timestamps is stored in a CSV file.
-- **Example**: `Grid28_1702641306844_2022-07-17_08-41-52.csv`
-- **Structure**: Same as Sound Recordings.
+If detecting is enabled, each session has one CSV file of detections in its session folder. A row is added for every analysis window in which a target sound scores above the detection threshold. Windows below the threshold are not written, so the file only appears with the session's first detection. With duty cycle on, every awake period of the session adds to the same file.
+- **Name**: `EI-results-ID-<project id>-DEPLOY-VER-<deploy version>.csv` for an Edge Impulse model, for example `EI-results-ID-737522-DEPLOY-VER-14.csv`. A model from ELOC Model Training (TFLite Micro build) writes `EI-results-TFLM-<model job id>.csv`.
+- **Header line**: the file starts with two empty lines, then a line naming the columns. The label columns are in the model's order, background (or other) first:
+  ```
+  Hour:Min:Sec Day, Month Date Year ,background ,chainsaw
+  ```
+- **Rows**: the device's time and date (the date contains a comma, so it takes two columns), then one score from 0 to 1 per label, in the same order as the header:
+  ```
+  05:12:01 Fri, Apr 24 2026 , 0.03, 0.97
+  ```
+- **Firmware before V1.88**: with duty cycle on, the file often has **no header line**. This happened when the session's first detection came after the first sleep. The scores are still in the model's label order, so take the label names from the model: for the chainsaw model `EI-results-ID-737522-DEPLOY-VER-14.csv` that is `background, chainsaw`.
 
 ### Meta Data
 Two files are automatically generated with each SessionID in the same folder. These contain settings and status information like Sample Rate, Battery State, Location, etc.
